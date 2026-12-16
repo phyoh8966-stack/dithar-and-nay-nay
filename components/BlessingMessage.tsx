@@ -58,7 +58,7 @@ function PostageStampAndMark() {
   return (
     <div
       aria-hidden="true"
-      className="relative flex shrink-0 items-center select-none"
+      className="relative flex shrink-0 origin-top-right scale-75 items-center select-none sm:scale-100"
     >
       {/* Circular Postmark with Wavy Cancellation Lines */}
       <div className="relative -mr-3 flex h-11 w-11 -rotate-12 flex-col items-center justify-center rounded-full border border-dashed border-[#8E6E35]/65 text-center opacity-75">
@@ -126,7 +126,7 @@ export function BlessingMessage() {
   return (
     <section
       id="blessings"
-      className="relative overflow-hidden border-t border-[#E5DCCB]/70 bg-[#FAF6EE] px-4 pt-14 pb-28 sm:px-6 sm:pb-32"
+      className="relative overflow-hidden border-t border-[#E5DCCB]/70 bg-[#FAF6EE] px-3 pt-14 pb-28 sm:px-6 sm:pb-32"
     >
       {/* Subtle Ambient Gold Glow */}
       <div
@@ -284,9 +284,9 @@ export function BlessingMessage() {
         </motion.form>
 
         {/* =========================================================
-            VINTAGE GRAND TOUR POSTCARDS GRID
+            VINTAGE GRAND TOUR POSTCARDS GRID (ဖုန်းတွင် 2 ကတ်ချင်း ယှဉ်တွဲပေါ်မည်)
            ========================================================= */}
-        <div className="mt-14 grid gap-7 md:grid-cols-3 md:gap-6">
+        <div className="mt-12 grid grid-cols-2 gap-3 sm:mt-14 sm:gap-5 md:grid-cols-3 md:gap-6">
           <AnimatePresence initial={false}>
             {blessings.map((item, idx) => (
               <motion.article
@@ -316,7 +316,7 @@ export function BlessingMessage() {
                   delay: (idx % 3) * 0.08,
                   ease: LUXURY_EASE,
                 }}
-                className="relative flex flex-col justify-between overflow-hidden rounded-[10px] border border-[#DDD0B8] bg-[#FFFDF9] shadow-[0_16px_38px_rgba(42,33,28,0.1)]"
+                className="relative flex flex-col justify-between overflow-hidden rounded-[10px] border border-[#DDD0B8] bg-[#FFFDF9] shadow-[0_12px_28px_rgba(42,33,28,0.1)] sm:shadow-[0_16px_38px_rgba(42,33,28,0.1)]"
               >
                 {/* Top Vintage Air-Mail Stripe */}
                 <div
@@ -327,15 +327,15 @@ export function BlessingMessage() {
                   className="h-1 w-full opacity-80"
                 />
 
-                <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+                <div className="flex flex-1 flex-col justify-between p-3 sm:p-5 md:p-6">
                   {/* Postcard Header: POST CARD label + Postage Stamp & Postmark */}
-                  <div className="mb-4 flex items-start justify-between gap-2 border-b border-[#EFE6D6] pb-3.5">
-                    <div className="pt-1">
-                      <p className="text-[9px] font-bold uppercase tracking-[0.28em] text-[#1E3B2F]">
+                  <div className="mb-2.5 flex items-start justify-between gap-1 border-b border-[#EFE6D6] pb-2 sm:mb-4 sm:gap-2 sm:pb-3.5">
+                    <div className="min-w-0 pt-0.5 sm:pt-1">
+                      <p className="text-[7px] font-bold uppercase tracking-[0.2em] text-[#1E3B2F] sm:text-[9px] sm:tracking-[0.28em]">
                         POST CARD
                       </p>
-                      <p className="mt-0.5 font-mono text-[8px] tracking-widest text-[#8E6E35]">
-                        VIA GRAND TOUR AIR MAIL
+                      <p className="mt-0.5 truncate font-mono text-[6px] tracking-wider text-[#8E6E35] sm:text-[8px] sm:tracking-widest">
+                        AIR MAIL
                       </p>
                     </div>
 
@@ -346,8 +346,8 @@ export function BlessingMessage() {
                   <p
                     className={`flex-1 text-[#3B312B] ${
                       language === "my"
-                        ? "font-myanmar text-xs leading-[1.9] sm:text-[13px]"
-                        : "font-serif italic text-sm leading-relaxed"
+                        ? "font-myanmar text-[10px] leading-[1.7] sm:text-xs sm:leading-[1.9] md:text-[13px]"
+                        : "font-serif italic text-[11px] leading-relaxed sm:text-sm"
                     }`}
                   >
                     &ldquo;{language === "en" ? item.message : item.messageMy}
@@ -355,8 +355,8 @@ export function BlessingMessage() {
                   </p>
 
                   {/* Sender Address / Signature Footer */}
-                  <div className="mt-5 border-t border-dashed border-[#DFD2BA] pt-3.5">
-                    <span className="block text-[8px] font-semibold uppercase tracking-[0.24em] text-[#8E6E35]">
+                  <div className="mt-3 border-t border-dashed border-[#DFD2BA] pt-2.5 sm:mt-5 sm:pt-3.5">
+                    <span className="block text-[6.5px] font-semibold uppercase tracking-[0.2em] text-[#8E6E35] sm:text-[8px] sm:tracking-[0.24em]">
                       {t("WITH LOVE FROM", "မေတ္တာဖြင့်")}
                     </span>
                     <p
@@ -364,11 +364,11 @@ export function BlessingMessage() {
                         fontFamily:
                           "'Pinyon Script', 'Monsieur La Doulaise', cursive",
                       }}
-                      className="mt-0.5 truncate text-2xl leading-none text-[#1E3B2F]"
+                      className="mt-0.5 truncate text-lg leading-none text-[#1E3B2F] sm:text-xl md:text-2xl"
                     >
                       {item.name}
                     </p>
-                    <p className="mt-1 truncate text-[10px] uppercase tracking-[0.14em] text-[#6E5A47]">
+                    <p className="mt-0.5 truncate text-[8px] uppercase tracking-[0.1em] text-[#6E5A47] sm:mt-1 sm:text-[10px] sm:tracking-[0.14em]">
                       {language === "en" ? item.relation : item.relationMy}
                     </p>
                   </div>
