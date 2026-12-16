@@ -113,15 +113,18 @@ export function InvitationCard() {
             wedding reception of
           </p>
 
-          {/* Two Family & Couple Panels (Side-by-Side on Desktop, Clean Cards on Mobile) */}
+          {/* Two Family & Couple Panels (Balanced Height & Centered Alignment) */}
           <div className="font-myanmar mt-6 grid grid-cols-1 gap-4 text-center md:grid-cols-2">
             {/* Groom's Side */}
             <div className="flex flex-col justify-between rounded-2xl border border-[#E5D7BE] bg-[#FAF6EE]/65 px-4 py-5 text-xs leading-[1.9] text-[#2A211C]">
-              <div>
-                <span className="inline-block rounded-full border border-[#C6A25A]/60 bg-white px-3 py-0.5 text-[9px] font-semibold uppercase tracking-[0.24em] text-[#8E6E35]">
+              <div className="flex flex-col items-center">
+                <span className="inline-block rounded-full border border-[#C6A25A]/60 bg-white px-3.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.24em] text-[#8E6E35]">
                   THE GROOM
                 </span>
-                <p className="mt-2.5 text-[#4A3F35]">
+              </div>
+
+              <div className="my-3 flex flex-1 flex-col justify-center">
+                <p className="text-[#4A3F35]">
                   ရန်ကုန်တိုင်းဒေသကြီး၊ လှည်းကူးမြို့နေ
                 </p>
                 <p className="mt-0.5 font-semibold text-[#1E3B2F]">
@@ -143,16 +146,8 @@ export function InvitationCard() {
                 </p>
               </div>
 
-              <div className="mt-4 border-t border-[#E2D5BE] pt-3.5">
-                <p
-                  style={{
-                    fontFamily:
-                      "'Pinyon Script', 'Monsieur La Doulaise', cursive",
-                  }}
-                  className="text-3xl leading-none text-[#1E3B2F]"
-                >
-                </p>
-                <p className="mt-1.5 text-sm font-bold text-[#1E3B2F]">
+              <div className="flex flex-col justify-center border-t border-[#E2D5BE] pt-3.5 md:min-h-[104px]">
+                <p className="text-sm font-bold text-[#1E3B2F]">
                   မောင်ဒီသာကျော်{" "}
                   <span className="text-[11px] font-medium text-[#5C4D3C]">
                     B.E.(Mechanical)
@@ -167,41 +162,33 @@ export function InvitationCard() {
 
             {/* Bride's Side */}
             <div className="flex flex-col justify-between rounded-2xl border border-[#E5D7BE] bg-[#FAF6EE]/65 px-4 py-5 text-xs leading-[1.9] text-[#2A211C]">
-              <div>
-                <span className="inline-block rounded-full border border-[#C6A25A]/60 bg-white px-3 py-0.5 text-[9px] font-semibold uppercase tracking-[0.24em] text-[#8E6E35]">
+              <div className="flex flex-col items-center">
+                <span className="inline-block rounded-full border border-[#C6A25A]/60 bg-white px-3.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.24em] text-[#8E6E35]">
                   THE BRIDE
                 </span>
-                <p className="mt-2.5 text-[#4A3F35]">
+              </div>
+
+              <div className="my-3 flex flex-1 flex-col justify-center">
+                <p className="text-[#4A3F35]">
                   မွန်ပြည်နယ်၊ မော်လမြိုင်မြို့နေ
                 </p>
-                <p className="mt-0.5 font-semibold text-[#1E3B2F]">
+                <p className="mt-1 font-semibold text-[#1E3B2F]">
                   ဦးဆန်းမြင့်ထူး + ဒေါ်စန်းစန်းရီ
                 </p>
-                <p className="text-[11px] text-[#5C4D3C]">
+                <p className="mt-0.5 text-[11px] text-[#5C4D3C]">
                   (&ldquo;ထူး&rdquo; မြိတ်၊ ရေချိုငါးပိ၊ ငံပြာရည်လုပ်ငန်း)
                 </p>
-                <p className="mt-1 text-[#4A3F35]">
+                <p className="mt-1.5 text-[#4A3F35]">
                   တို့၏ &ldquo; သမီးငယ် &rdquo;
                 </p>
               </div>
 
-              <div className="mt-4 border-t border-[#E2D5BE] pt-3.5">
-                <p
-                  style={{
-                    fontFamily:
-                      "'Pinyon Script', 'Monsieur La Doulaise', cursive",
-                  }}
-                  className="text-3xl leading-none text-[#1E3B2F]"
-                >
+              <div className="flex flex-col justify-center border-t border-[#E2D5BE] pt-3.5 md:min-h-[104px]">
+                <p className="text-sm font-bold text-[#1E3B2F]">
+                  ဒေါက်တာနေရီရီထူး
                 </p>
-                <p className="mt-1.5 text-sm font-bold text-[#1E3B2F]">
-                  ဒေါက်တာနေရီရီထူး{" "}
-                  <span className="text-[11px] font-medium text-[#5C4D3C]">
-                    M.B., B.S (ygn)
-                  </span>
-                </p>
-                <p className="mt-1 text-[10px] leading-relaxed text-[#5C4D3C]">
-                  &nbsp;
+                <p className="mt-0.5 text-[11px] font-medium text-[#5C4D3C]">
+                  M.B., B.S (Ygn)
                 </p>
               </div>
             </div>
