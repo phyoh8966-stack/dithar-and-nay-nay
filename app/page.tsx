@@ -56,36 +56,6 @@ function InvitationExperience() {
           <BlessingMessage />
           <LoveNote />
           <Footer />
-          <footer className="studio-footer">
-            <div className="flex flex-col items-center justify-center gap-1">
-              <span
-                style={{
-                  fontSize: "0.68rem",
-                  letterSpacing: "0.3em",
-                  textTransform: "uppercase",
-                  color: "#8E6E35",
-                }}
-              >
-                Design by
-              </span>
-              <span
-                className="footer-monogram"
-                style={{
-                  fontFamily: "'Monsieur La Doulaise', 'Pinyon Script', cursive",
-                  fontSize: "3.8rem",
-                  fontWeight: 400,
-                  lineHeight: 1.05,
-                  letterSpacing: "0.02em",
-                  color: "#2E4A3E",
-                  textTransform: "none",
-                }}
-              >
-                Surprise
-              </span>
-            </div>
-            <p>Crafted by Golden Hour Digital Wedding Studio</p>
-            <span>Custom Bespoke Edition · Yangon, Myanmar</span>
-          </footer>
         </>
       )}
 
