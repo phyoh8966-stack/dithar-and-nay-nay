@@ -57,3 +57,40 @@ button {
   line-height: 1.75;
   letter-spacing: normal;
 }
+
+.language-toggle {
+  position: fixed;
+  z-index: 40;
+  top: 22px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 15px;
+  border: 1px solid #b8924a55;
+  border-radius: 999px;
+  color: var(--green);
+  background: #faf7f0df;
+  backdrop-filter: blur(12px);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  box-shadow: 0 5px 24px #44351a0a;
+}
+
+.language-toggle span {
+  opacity: 0.38;
+}
+
+.language-toggle .is-active {
+  opacity: 1;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .language-toggle {
+    top: 14px;
+    right: 14px;
+    padding: 9px 12px;
+  }
+}
