@@ -24,7 +24,7 @@ const KPAY_ACCOUNTS: KpayAccount[] = [
     roleMy: "သတို့သမီး",
     nameEn: "Dr. Nay Yee Yee Htoo",
     nameMy: "ဒေါက်တာနေရီရီထူး",
-    accountNumber: "09-XXX-XXX-XXX",
+    accountNumber: "09-XXX-XXX-XXX", // ဒီနေရာမှာ သတို့သမီး KPay ဖုန်းနံပါတ်အစစ် ထည့်ပါ
     primaryQr: "/kpay-bride.jpg",
     fallbackQr: "/kpay-qr.jpg",
   },
@@ -32,9 +32,9 @@ const KPAY_ACCOUNTS: KpayAccount[] = [
     id: "groom",
     roleEn: "THE GROOM",
     roleMy: "သတို့သား",
-    nameEn: "Maung Dithar Kyaw",
-    nameMy: "မောင်ဒီသာကျော်",
-    accountNumber: "09-XXX-XXX-XXX",
+    nameEn: "Dithar Kyaw",
+    nameMy: "ဒီသာကျော်",
+    accountNumber: "09-XXX-XXX-XXX", // ဒီနေရာမှာ သတို့သား KPay ဖုန်းနံပါတ်အစစ် ထည့်ပါ
     primaryQr: "/kpay-groom.jpg",
     fallbackQr: "/kpay-qr.jpg",
   },
@@ -75,16 +75,23 @@ export function WeddingGift() {
 
   const handleCopyNumber = async (account: KpayAccount) => {
     const cleanNumber = account.accountNumber.replace(/[^0-9+]/g, "");
+    const textToCopy = cleanNumber || account.accountNumber;
+
     try {
-      await navigator.clipboard.writeText(
-        cleanNumber || account.accountNumber
-      );
-      setCopiedId(account.id);
-      setTimeout(() => setCopiedId(null), 2200);
+      await navigator.clipboard.writeText(textToCopy);
     } catch {
-      setCopiedId(account.id);
-      setTimeout(() => setCopiedId(null), 2200);
+      const textarea = document.createElement("textarea");
+      textarea.value = textToCopy;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
     }
+
+    setCopiedId(account.id);
+    setTimeout(() => setCopiedId(null), 2200);
   };
 
   return (
@@ -113,7 +120,7 @@ export function WeddingGift() {
           {t("A TOKEN OF LOVE", "မင်္ဂလာလက်ဖွဲ့")}
         </motion.p>
 
-        {/* Cursive Title (ah.sarhlwar.com Style) */}
+        {/* Cursive Title */}
         <motion.h2
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -257,29 +264,27 @@ export function WeddingGift() {
                 {activeAccount.nameMy}
               </p>
 
-              {/* Copyable Account Number (Placeholder ဖယ်ပြီး နံပါတ်အစစ်ထည့်ထားမှသာ ပြသမည်) */}
-              {!activeAccount.accountNumber.includes("XXX") && (
-                <div className="mt-4 flex items-center justify-center gap-2.5">
-                  <span className="rounded-full border border-[#D8C7A8] bg-[#FAF6EE] px-4 py-1.5 font-mono text-xs font-semibold tracking-wider text-[#2A211C]">
-                    {activeAccount.accountNumber}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => handleCopyNumber(activeAccount)}
-                    className="rounded-full border border-[#C6A25A] bg-[#1E3B2F] px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#FAF6EE] transition hover:bg-[#162C23]"
-                  >
-                    {copiedId === activeAccount.id
-                      ? t("COPIED ✓", "ကူးယူပြီး ✓")
-                      : t("COPY", "ကူးယူမည်")}
-                  </button>
-                </div>
-              )}
+              {/* Copyable Account Number */}
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+                <span className="rounded-full border border-[#D8C7A8] bg-[#FAF6EE] px-4 py-1.5 font-mono text-xs font-semibold tracking-wider text-[#2A211C]">
+                  {activeAccount.accountNumber}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => handleCopyNumber(activeAccount)}
+                  className="rounded-full border border-[#C6A25A] bg-[#1E3B2F] px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#FAF6EE] transition hover:bg-[#162C23] active:scale-95"
+                >
+                  {copiedId === activeAccount.id
+                    ? t("COPIED ✓", "ကူးယူပြီး ✓")
+                    : t("COPY", "ကူးယူမည်")}
+                </button>
+              </div>
             </div>
           </div>
         </motion.div>
       </div>
 
-      {/* Fullscreen QR Zoom Modal (ဖုန်းဖြင့် Scan ဖတ်ရလွယ်ကူစေရန်) */}
+      {/* Fullscreen QR Zoom Modal */}
       <AnimatePresence>
         {isZoomOpen && !isQrMissing && (
           <motion.div
@@ -310,6 +315,22 @@ export function WeddingGift() {
               <p className="font-myanmar text-xs text-[#5C4D3C]">
                 {activeAccount.nameMy}
               </p>
+
+              <div className="mt-3 flex items-center justify-center gap-2">
+                <span className="rounded-full border border-[#D8C7A8] bg-[#FAF6EE] px-3.5 py-1 font-mono text-xs font-semibold text-[#2A211C]">
+                  {activeAccount.accountNumber}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => handleCopyNumber(activeAccount)}
+                  className="rounded-full border border-[#C6A25A] bg-[#1E3B2F] px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#FAF6EE]"
+                >
+                  {copiedId === activeAccount.id
+                    ? t("COPIED ✓", "ကူးယူပြီး ✓")
+                    : t("COPY", "ကူးယူမည်")}
+                </button>
+              </div>
+
               <button
                 type="button"
                 onClick={() => setIsZoomOpen(false)}
