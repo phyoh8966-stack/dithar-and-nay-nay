@@ -28,7 +28,7 @@ export function Hero({ isRevealed = true }: HeroProps) {
   return (
     <section
       id="hero"
-      className="relative flex min-h-[100svh] w-full flex-col items-center justify-between overflow-hidden bg-[#ECE5D8] px-4 pt-32 pb-10 text-center sm:pt-36 sm:pb-12 md:pt-28"
+      className="relative flex min-h-[100svh] w-full flex-col items-center justify-between overflow-hidden bg-[#ECE5D8] px-4 pt-48 pb-10 text-center sm:pt-52 sm:pb-12 md:pt-28"
     >
       {/* ၁။ ဝါးနေရာမှ ကြည်လင်လာပြီး ခန်းမထဲ တည့်တည့် လမ်းလျှောက်တိုးဝင်သွားသလို Zoom-in ဝင်မည့် နောက်ခံပုံ */}
       <motion.div
@@ -109,7 +109,7 @@ export function Hero({ isRevealed = true }: HeroProps) {
         transition={{ duration: 1.2, delay: 1.6, ease: LUXURY_EASE }}
         style={{
           background:
-            "radial-gradient(ellipse 68% 42% at 50% 42%, rgba(255, 253, 249, 0.88) 0%, rgba(255, 253, 249, 0.45) 60%, rgba(255, 253, 249, 0) 100%)",
+            "radial-gradient(ellipse 68% 42% at 50% 48%, rgba(255, 253, 249, 0.88) 0%, rgba(255, 253, 249, 0.45) 60%, rgba(255, 253, 249, 0) 100%)",
         }}
         className="pointer-events-none absolute inset-0 z-0"
       />
