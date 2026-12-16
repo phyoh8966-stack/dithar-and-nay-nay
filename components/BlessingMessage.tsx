@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Feather, Mail, Send, Sparkles } from "lucide-react";
+import { Feather, Loader2, Mail, Send, Sparkles } from "lucide-react";
 import { useLanguage } from "./LanguageContext";
 
 interface Blessing {
-  id: number;
+  id: string | number;
   name: string;
   relation: string;
   relationMy: string;
@@ -17,9 +17,13 @@ interface Blessing {
 
 const LUXURY_EASE = [0.22, 1, 0.36, 1] as const;
 
+const FIREBASE_DB_URL =
+  "https://dithar-naynay-default-rtdb.asia-southeast1.firebasedatabase.app";
+const BLESSINGS_ENDPOINT = `${FIREBASE_DB_URL}/dithar_nayyee_blessings.json`;
+
 const initialBlessings: Blessing[] = [
   {
-    id: 1,
+    id: "default-1",
     name: "U Kyaw Swar & Daw Khin Mar",
     relation: "Family Friends",
     relationMy: "မိသားစုမိတ်ဆွေ",
@@ -30,7 +34,7 @@ const initialBlessings: Blessing[] = [
     tilt: -1.4,
   },
   {
-    id: 2,
+    id: "default-2",
     name: "Dr. Aye Chan Moe",
     relation: "Bride's Best Friend",
     relationMy: "သတို့သမီး၏ သူငယ်ချင်း",
@@ -41,7 +45,7 @@ const initialBlessings: Blessing[] = [
     tilt: 1.2,
   },
   {
-    id: 3,
+    id: "default-3",
     name: "DTK Family & Colleagues",
     relation: "Groom's Team & Friends",
     relationMy: "သတို့သား၏ မိတ်ဆွေများ",
@@ -53,14 +57,12 @@ const initialBlessings: Blessing[] = [
   },
 ];
 
-// စာတိုက်တံဆိပ်ခေါင်း + ဝိုင်းတံဆိပ် (Vintage Postage Stamp & Postmark)
 function PostageStampAndMark() {
   return (
     <div
       aria-hidden="true"
       className="relative flex shrink-0 origin-top-right scale-75 items-center select-none sm:scale-100"
     >
-      {/* Circular Postmark with Wavy Cancellation Lines */}
       <div className="relative -mr-3 flex h-11 w-11 -rotate-12 flex-col items-center justify-center rounded-full border border-dashed border-[#8E6E35]/65 text-center opacity-75">
         <span className="text-[6px] font-bold uppercase tracking-[0.16em] text-[#8E6E35]">
           YANGON
@@ -71,7 +73,6 @@ function PostageStampAndMark() {
         </span>
       </div>
 
-      {/* Perforated Postage Stamp */}
       <div className="relative z-10 flex h-12 w-10 flex-col items-center justify-between border border-dashed border-[#C6A25A] bg-[#1E3B2F] p-1 text-center shadow-2xs">
         <span className="text-[5.5px] font-semibold uppercase tracking-[0.18em] text-[#E5C675]">
           GRAND TOUR
@@ -98,29 +99,104 @@ export function BlessingMessage() {
   const [name, setName] = useState("");
   const [relation, setRelation] = useState("");
   const [text, setText] = useState("");
+  const [isSending, setIsSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  const handleAddBlessing = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!name.trim() || !text.trim()) return;
-
+  // စာမျက်နှာဖွင့်လိုက်သည်နှင့် Firebase ထဲမှ ဆုတောင်းစာများ ချက်ချင်း ဆွဲထုတ်ပြမည်
+  useEffect(() => {
+    let cancelled = false;
     const tilts = [-1.4, 1.2, -1.0, 1.3];
-    const newEntry: Blessing = {
-      id: Date.now(),
-      name: name.trim(),
-      relation: relation.trim() || "Wedding Guest",
-      relationMy: relation.trim() || "မင်္ဂလာဧည့်သည်တော်",
-      message: text.trim(),
-      messageMy: text.trim(),
-      tilt: tilts[blessings.length % tilts.length],
-    };
 
-    setBlessings((prev) => [newEntry, ...prev]);
-    setName("");
-    setRelation("");
-    setText("");
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 3200);
+    fetch(BLESSINGS_ENDPOINT)
+      .then((res) => res.json())
+      .then((data) => {
+        if (cancelled || !data || typeof data !== "object") return;
+
+        const entries = Object.entries(data)
+          .map(([key, val]: [string, unknown], idx) => {
+            const item = val as {
+              name?: string;
+              relation?: string;
+              message?: string;
+              createdAt?: number;
+            };
+            if (!item?.name || !item?.message) return null;
+            return {
+              id: key,
+              name: item.name,
+              relation: item.relation || "Wedding Guest",
+              relationMy: item.relation || "မင်္ဂလာဧည့်သည်တော်",
+              message: item.message,
+              messageMy: item.message,
+              tilt: tilts[idx % tilts.length],
+              createdAt: item.createdAt || 0,
+            };
+          })
+          .filter((entry): entry is NonNullable<typeof entry> => entry !== null)
+          .sort((a, b) => b.createdAt - a.createdAt);
+
+        if (entries.length > 0) {
+          setBlessings([...entries, ...initialBlessings]);
+        }
+      })
+      .catch(() => {
+        // Network error ဖြစ်ပါက မူလ ၃ ကတ်ကို ဆက်ပြထားမည်
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const handleAddBlessing = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || !text.trim() || isSending) return;
+
+    setIsSending(true);
+    const tilts = [-1.4, 1.2, -1.0, 1.3];
+    const cleanName = name.trim();
+    const cleanRelation = relation.trim();
+    const cleanText = text.trim();
+    const now = Date.now();
+
+    let savedId: string | number = now;
+
+    try {
+      const res = await fetch(BLESSINGS_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: cleanName,
+          relation: cleanRelation || "Wedding Guest",
+          message: cleanText,
+          createdAt: now,
+        }),
+      });
+      const result = await res.json();
+      if (result?.name) {
+        savedId = result.name;
+      }
+    } catch {
+      // Fallback to local state if offline
+    } finally {
+      const newEntry: Blessing = {
+        id: savedId,
+        name: cleanName,
+        relation: cleanRelation || "Wedding Guest",
+        relationMy: cleanRelation || "မင်္ဂလာဧည့်သည်တော်",
+        message: cleanText,
+        messageMy: cleanText,
+        tilt: tilts[blessings.length % tilts.length],
+      };
+
+      setBlessings((prev) => [newEntry, ...prev]);
+      setName("");
+      setRelation("");
+      setText("");
+      setIsSending(false);
+      setSubmitted(true);
+      setTimeout(() => setSubmitted(false), 3200);
+    }
   };
 
   return (
@@ -128,7 +204,6 @@ export function BlessingMessage() {
       id="blessings"
       className="relative overflow-hidden border-t border-[#E5DCCB]/70 bg-[#FAF6EE] px-3 pt-14 pb-28 sm:px-6 sm:pb-32"
     >
-      {/* Subtle Ambient Gold Glow */}
       <div
         style={{
           background:
@@ -168,7 +243,6 @@ export function BlessingMessage() {
             </p>
           )}
 
-          {/* Fine Gold Ornamental Divider */}
           <div className="mx-auto my-5 flex max-w-[200px] items-center justify-center gap-3">
             <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#C6A25A]" />
             <span className="text-xs text-[#8E6E35]">✦</span>
@@ -192,7 +266,6 @@ export function BlessingMessage() {
           transition={{ duration: 0.85, delay: 0.1, ease: LUXURY_EASE }}
           className="relative mx-auto mt-10 max-w-2xl overflow-hidden rounded-[22px] border border-[#C6A25A]/80 bg-[#FFFDF9] shadow-[0_20px_50px_rgba(30,59,47,0.1)]"
         >
-          {/* Top Air-Mail Stripe Trim */}
           <div
             style={{
               backgroundImage:
@@ -274,18 +347,26 @@ export function BlessingMessage() {
 
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 rounded-full border border-[#C6A25A] bg-[#1E3B2F] px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#FAF6EE] shadow-[0_8px_22px_rgba(30,59,47,0.2)] transition hover:bg-[#152B22]"
+                disabled={isSending}
+                className="inline-flex items-center gap-2 rounded-full border border-[#C6A25A] bg-[#1E3B2F] px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#FAF6EE] shadow-[0_8px_22px_rgba(30,59,47,0.2)] transition hover:bg-[#152B22] disabled:opacity-70"
               >
-                <Send size={13} className="text-[#E5C675]" />
-                {t("Send Postcard", "ပို့စကတ်ပို့မည်")}
+                {isSending ? (
+                  <>
+                    <Loader2 size={13} className="animate-spin text-[#E5C675]" />
+                    {t("Sending...", "ပေးပို့နေသည်...")}
+                  </>
+                ) : (
+                  <>
+                    <Send size={13} className="text-[#E5C675]" />
+                    {t("Send Postcard", "ပို့စကတ်ပို့မည်")}
+                  </>
+                )}
               </button>
             </div>
           </div>
         </motion.form>
 
-        {/* =========================================================
-            VINTAGE GRAND TOUR POSTCARDS GRID (ဖုန်းတွင် 2 ကတ်ချင်း ယှဉ်တွဲပေါ်မည်)
-           ========================================================= */}
+        {/* VINTAGE GRAND TOUR POSTCARDS GRID (ဖုန်းတွင် 2 ကတ်ချင်း ယှဉ်တွဲပေါ်မည်) */}
         <div className="mt-12 grid grid-cols-2 gap-3 sm:mt-14 sm:gap-5 md:grid-cols-3 md:gap-6">
           <AnimatePresence initial={false}>
             {blessings.map((item, idx) => (
@@ -318,7 +399,6 @@ export function BlessingMessage() {
                 }}
                 className="relative flex flex-col justify-between overflow-hidden rounded-[10px] border border-[#DDD0B8] bg-[#FFFDF9] shadow-[0_12px_28px_rgba(42,33,28,0.1)] sm:shadow-[0_16px_38px_rgba(42,33,28,0.1)]"
               >
-                {/* Top Vintage Air-Mail Stripe */}
                 <div
                   style={{
                     backgroundImage:
@@ -328,7 +408,6 @@ export function BlessingMessage() {
                 />
 
                 <div className="flex flex-1 flex-col justify-between p-3 sm:p-5 md:p-6">
-                  {/* Postcard Header: POST CARD label + Postage Stamp & Postmark */}
                   <div className="mb-2.5 flex items-start justify-between gap-1 border-b border-[#EFE6D6] pb-2 sm:mb-4 sm:gap-2 sm:pb-3.5">
                     <div className="min-w-0 pt-0.5 sm:pt-1">
                       <p className="text-[7px] font-bold uppercase tracking-[0.2em] text-[#1E3B2F] sm:text-[9px] sm:tracking-[0.28em]">
@@ -342,7 +421,6 @@ export function BlessingMessage() {
                     <PostageStampAndMark />
                   </div>
 
-                  {/* Message Body */}
                   <p
                     className={`flex-1 text-[#3B312B] ${
                       language === "my"
@@ -354,7 +432,6 @@ export function BlessingMessage() {
                     &rdquo;
                   </p>
 
-                  {/* Sender Address / Signature Footer */}
                   <div className="mt-3 border-t border-dashed border-[#DFD2BA] pt-2.5 sm:mt-5 sm:pt-3.5">
                     <span className="block text-[6.5px] font-semibold uppercase tracking-[0.2em] text-[#8E6E35] sm:text-[8px] sm:tracking-[0.24em]">
                       {t("WITH LOVE FROM", "မေတ္တာဖြင့်")}
