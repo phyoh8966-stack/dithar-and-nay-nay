@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useLanguage } from "./LanguageContext";
 
@@ -14,31 +14,42 @@ export function EnvelopeIntro({ onOpen }: EnvelopeIntroProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const fallbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  useEffect(() => {
+    return () => {
+      if (fallbackTimerRef.current) clearTimeout(fallbackTimerRef.current);
+    };
+  }, []);
+
   const handleStartIntro = () => {
     if (isPlaying) return;
     setIsPlaying(true);
 
-    if (videoRef.current) {
-      videoRef.current.currentTime = 0;
-      videoRef.current.play().catch(() => {
-        onOpen();
-      });
+    const video = videoRef.current;
+    if (video) {
+      video.currentTime = 0;
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          onOpen();
+        });
+      }
     }
 
-    // Video error သို့မဟုတ် အချိန်ကြာလွန်းရင် အလိုအလျောက် ဖွင့်ပေးရန်
     fallbackTimerRef.current = setTimeout(() => {
       onOpen();
-    }, 6500);
+    }, 11500);
   };
 
-  const handleComplete = () => {
+  const handleVideoEnded = () => {
     if (fallbackTimerRef.current) clearTimeout(fallbackTimerRef.current);
     onOpen();
   };
 
   const handleSkip = (e: React.MouseEvent) => {
     e.stopPropagation();
-    handleComplete();
+    if (fallbackTimerRef.current) clearTimeout(fallbackTimerRef.current);
+    if (videoRef.current) videoRef.current.pause();
+    onOpen();
   };
 
   return (
@@ -49,35 +60,34 @@ export function EnvelopeIntro({ onOpen }: EnvelopeIntroProps) {
       onClick={handleStartIntro}
       className="fixed inset-0 z-[80] flex cursor-pointer items-center justify-center overflow-hidden bg-[#EDE5D5]"
     >
-      {/* စာအိတ်ပိတ်ပုံ (မနှိပ်ခင်) */}
+      {/* စာအိတ်ပိတ်ပုံအသေ - ဖုန်းမှာပါ လိပ်ပြာလေးတွေ အပြည့်ပေါ်စေရန် object-contain */}
       {!isPlaying && (
         <img
           src="/envelope-closed.jpg"
-          alt="Wedding Envelope Intro"
+          alt="Wedding Envelope"
           className="absolute inset-0 z-0 h-full w-full object-contain md:object-cover"
         />
       )}
 
-      {/* စာအိတ်ပွင့် MP4 Video (နှိပ်ပြီးမှ Play မည်) */}
+      {/* စာအိတ်ပွင့် Video */}
       <video
         ref={videoRef}
         src="/intro.mp4"
         muted
         playsInline
         preload="auto"
-        onEnded={handleComplete}
-        onError={handleComplete}
-        className={`absolute inset-0 z-0 h-full w-full object-contain transition-opacity duration-300 md:object-cover ${
+        onEnded={handleVideoEnded}
+        className={`absolute inset-0 z-0 h-full w-full object-contain md:object-cover transition-opacity duration-300 ${
           isPlaying ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       />
 
-      {/* Video အဆုံးသတ်ခါနီးတွင် အငွေ့လေးများ တက်လာမည့် အလွှာ */}
+      {/* Video ပြီးခါနီး အငွေ့လေးများ တက်လာမည့် အလွှာ */}
       {isPlaying && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1.4, delay: 3.8, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 1.5, delay: 8.2, ease: [0.22, 1, 0.36, 1] }}
           className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
         >
           <div className="absolute inset-0 bg-[#FAF6EE]/95 backdrop-blur-md" />
@@ -99,7 +109,7 @@ export function EnvelopeIntro({ onOpen }: EnvelopeIntroProps) {
               delay: 1.1,
             },
           }}
-          className="pointer-events-none relative z-10 mt-44 flex flex-col items-center justify-center rounded-full border border-[#D8C7A8] bg-[#FAF6EE]/92 px-8 py-3.5 text-center shadow-[0_10px_30px_rgba(42,33,28,0.18)] backdrop-blur-sm sm:mt-64"
+          className="pointer-events-none relative z-10 mt-36 flex flex-col items-center justify-center rounded-full border border-[#D8C7A8] bg-[#FAF6EE]/92 px-7 py-3 text-center shadow-[0_10px_30px_rgba(42,33,28,0.18)] backdrop-blur-sm sm:mt-64 sm:px-8 sm:py-3.5"
         >
           <span
             style={{

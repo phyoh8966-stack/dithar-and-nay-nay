@@ -15,25 +15,25 @@ export function Hero({ isRevealed = true }: HeroProps) {
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen w-full flex-col items-center justify-between overflow-hidden px-4 pt-24 pb-10 text-center sm:pt-28 sm:pb-12"
+      className="relative flex aspect-[16/10] w-full flex-col items-center justify-between overflow-hidden bg-[#ECE5D8] px-3 pt-6 pb-3 text-center sm:aspect-[16/9] sm:px-4 sm:pt-10 sm:pb-6 md:aspect-auto md:min-h-screen md:pt-28 md:pb-12"
     >
       {/* ၁။ ဝါးနေရာမှ ကြည်လင်လာပြီး ခန်းမထဲ တိုးဝင်သွားသလို ခံစားရမည့် နောက်ခံပုံ */}
       <motion.div
         initial={{
-          scale: 1.02,
-          y: 16,
+          scale: 1.0,
+          y: 8,
           filter: "blur(12px) brightness(1.06)",
         }}
         animate={
           isRevealed
             ? {
-                scale: 1.15,
-                y: -10,
+                scale: 1.04,
+                y: 0,
                 filter: "blur(0px) brightness(1)",
               }
             : {
-                scale: 1.02,
-                y: 16,
+                scale: 1.0,
+                y: 8,
                 filter: "blur(12px) brightness(1.06)",
               }
         }
@@ -44,14 +44,13 @@ export function Hero({ isRevealed = true }: HeroProps) {
         }}
         style={{
           backgroundImage: `url("/hero-bg.jpg")`,
-          transformOrigin: "50% 38%",
+          transformOrigin: "50% 42%",
         }}
-        className="pointer-events-none absolute inset-0 z-0 bg-cover bg-center will-change-transform"
+        className="pointer-events-none absolute inset-0 z-0 bg-cover bg-center bg-no-repeat will-change-transform md:scale-110"
       />
 
       {/* ၂။ ဖုံးအုပ်ထားသော မြူခိုးအငွေ့များ ဘယ်ညာသို့ လွင့်ပါးကွယ်ပျောက်သွားမည့် Veil */}
       <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden">
-        {/* Base Mist Fade */}
         <motion.div
           initial={{ opacity: 1 }}
           animate={isRevealed ? { opacity: 0 } : { opacity: 1 }}
@@ -59,7 +58,6 @@ export function Hero({ isRevealed = true }: HeroProps) {
           className="absolute inset-0 bg-[#FAF6EE]"
         />
 
-        {/* Left Drifting Mist Cloud */}
         <motion.div
           initial={{ x: "0%", opacity: 1, scale: 1.1 }}
           animate={
@@ -72,10 +70,9 @@ export function Hero({ isRevealed = true }: HeroProps) {
             background:
               "radial-gradient(circle at 60% 50%, rgba(255,253,249,0.98) 0%, rgba(250,246,238,0.92) 52%, rgba(250,246,238,0) 100%)",
           }}
-          className="absolute -top-20 -left-24 h-[130vh] w-[85vw] rounded-full blur-3xl"
+          className="absolute -top-20 -left-24 h-[130%] w-[85vw] rounded-full blur-3xl"
         />
 
-        {/* Right Drifting Mist Cloud */}
         <motion.div
           initial={{ x: "0%", opacity: 1, scale: 1.1 }}
           animate={
@@ -88,7 +85,7 @@ export function Hero({ isRevealed = true }: HeroProps) {
             background:
               "radial-gradient(circle at 40% 50%, rgba(255,252,244,0.98) 0%, rgba(246,239,226,0.92) 52%, rgba(250,246,238,0) 100%)",
           }}
-          className="absolute -top-20 -right-24 h-[130vh] w-[85vw] rounded-full blur-3xl"
+          className="absolute -top-20 -right-24 h-[130%] w-[85vw] rounded-full blur-3xl"
         />
       </div>
 
@@ -105,18 +102,16 @@ export function Hero({ isRevealed = true }: HeroProps) {
       />
 
       {/* ၄။ အငွေ့များ ပြယ်သွားပြီးမှ တစ်ကြောင်းချင်း ပေါ်လာမည့် စုံတွဲအမည်နှင့် နေ့ရက် */}
-      <div className="relative z-10 mx-auto mt-2 flex w-full max-w-2xl flex-col items-center justify-center text-center sm:mt-4">
-        {/* Subtitle */}
+      <div className="relative z-10 mx-auto mt-1 flex w-full max-w-2xl flex-col items-center justify-center text-center sm:mt-3 md:mt-4">
         <motion.p
           initial={{ opacity: 0, y: 14 }}
           animate={isRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
           transition={{ duration: 0.9, delay: 2.0, ease: LUXURY_EASE }}
-          className="text-[10px] font-medium uppercase tracking-[0.34em] text-[#4A3F35] sm:text-xs"
+          className="text-[7px] font-medium uppercase tracking-[0.28em] text-[#4A3F35] sm:text-[10px] md:text-xs md:tracking-[0.34em]"
         >
           {t("TOGETHER WITH OUR FAMILIES", "နှစ်ဖက်သောမိဘများနှင့်အတူ")}
         </motion.p>
 
-        {/* Groom Name */}
         <motion.h1
           initial={{ opacity: 0, y: 20, scale: 0.96 }}
           animate={
@@ -129,12 +124,11 @@ export function Hero({ isRevealed = true }: HeroProps) {
             fontFamily: "'Pinyon Script', 'Monsieur La Doulaise', cursive",
             textShadow: "0 2px 18px rgba(255, 253, 249, 0.98)",
           }}
-          className="mt-2.5 text-4xl font-normal leading-tight text-[#1E3B2F] sm:mt-3.5 sm:text-6xl"
+          className="mt-1 text-2xl font-normal leading-tight text-[#1E3B2F] sm:mt-2 sm:text-4xl md:mt-3.5 md:text-6xl"
         >
           {t("Maung Dithar Kyaw", "မောင်ဒီသာကျော်")}
         </motion.h1>
 
-        {/* Ampersand (&) */}
         <motion.span
           initial={{ opacity: 0, scale: 0.6 }}
           animate={
@@ -145,12 +139,11 @@ export function Hero({ isRevealed = true }: HeroProps) {
             fontFamily: "'Pinyon Script', cursive",
             textShadow: "0 2px 14px rgba(255, 253, 249, 0.98)",
           }}
-          className="my-0.5 text-2xl text-[#6E5A47] sm:text-3xl"
+          className="my-0 text-sm text-[#6E5A47] sm:text-xl md:my-0.5 md:text-3xl"
         >
           &amp;
         </motion.span>
 
-        {/* Bride Name */}
         <motion.h1
           initial={{ opacity: 0, y: 20, scale: 0.96 }}
           animate={
@@ -163,24 +156,22 @@ export function Hero({ isRevealed = true }: HeroProps) {
             fontFamily: "'Pinyon Script', 'Monsieur La Doulaise', cursive",
             textShadow: "0 2px 18px rgba(255, 253, 249, 0.98)",
           }}
-          className="text-4xl font-normal leading-tight text-[#1E3B2F] sm:text-6xl"
+          className="text-2xl font-normal leading-tight text-[#1E3B2F] sm:text-4xl md:text-6xl"
         >
           {t("Dr. Nay Yee Yee Htoo", "ဒေါက်တာနေရီရီထူး")}
         </motion.h1>
 
-        {/* Small Heart */}
         <motion.span
           initial={{ opacity: 0, scale: 0 }}
           animate={
             isRevealed ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0 }
           }
           transition={{ duration: 0.6, delay: 3.15, ease: LUXURY_EASE }}
-          className="mt-2.5 text-[10px] text-[#4A3F35]"
+          className="mt-1 text-[8px] text-[#4A3F35] md:mt-2.5 md:text-[10px]"
         >
           ♥
         </motion.span>
 
-        {/* Date */}
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           animate={isRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
@@ -188,7 +179,7 @@ export function Hero({ isRevealed = true }: HeroProps) {
           style={{
             textShadow: "0 1px 12px rgba(255, 253, 249, 0.98)",
           }}
-          className="mt-2 text-[11px] font-medium uppercase tracking-[0.3em] text-[#2A211C] sm:text-xs"
+          className="mt-0.5 text-[7px] font-medium uppercase tracking-[0.22em] text-[#2A211C] sm:text-[10px] md:mt-2 md:text-xs md:tracking-[0.3em]"
         >
           {t(
             "SUNDAY, 3 JANUARY 2027",
@@ -196,7 +187,6 @@ export function Hero({ isRevealed = true }: HeroProps) {
           )}
         </motion.p>
 
-        {/* Venue Subtitle */}
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           animate={isRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
@@ -204,7 +194,7 @@ export function Hero({ isRevealed = true }: HeroProps) {
           style={{
             textShadow: "0 1px 12px rgba(255, 253, 249, 0.98)",
           }}
-          className="mt-1 font-serif italic text-xs text-[#4A3F35] sm:text-sm"
+          className="mt-0.5 font-serif italic text-[8px] text-[#4A3F35] sm:text-xs md:mt-1 md:text-sm"
         >
           ◆ Lotte Hotel Yangon · 6 PM - 9 PM ◆
         </motion.p>
@@ -216,7 +206,7 @@ export function Hero({ isRevealed = true }: HeroProps) {
         animate={isRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
         transition={{ duration: 0.85, delay: 3.9, ease: LUXURY_EASE }}
         href="#countdown"
-        className="relative z-10 mx-auto flex flex-col items-center gap-2 text-[#FAF6EE] drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)] transition hover:opacity-80"
+        className="relative z-10 mx-auto hidden flex-col items-center gap-2 text-[#FAF6EE] drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)] transition hover:opacity-80 md:flex"
       >
         <span className="text-[9px] font-medium uppercase tracking-[0.34em]">
           {t("SCROLL", "အောက်သို့")}
