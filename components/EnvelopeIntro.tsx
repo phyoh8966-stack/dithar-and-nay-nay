@@ -8,11 +8,23 @@ interface EnvelopeIntroProps {
   onOpen: () => void;
 }
 
+// စာအိတ်ပွင့်သွားပြီး Hero သို့ ကူးပြောင်းမည့် စက္ကန့်အတိအကျ (လိုအပ်ပါက 4.8 ~ 6.5 အတွင်း ချိန်ညှိနိုင်ပါသည်)
+const OPEN_AT_SECONDS = 5.5;
+
 export function EnvelopeIntro({ onOpen }: EnvelopeIntroProps) {
   const { language } = useLanguage();
   const [isPlaying, setIsPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const fallbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const hasOpenedRef = useRef(false);
+
+  const finishIntro = () => {
+    if (hasOpenedRef.current) return;
+    hasOpenedRef.current = true;
+    if (fallbackTimerRef.current) clearTimeout(fallbackTimerRef.current);
+    if (videoRef.current) videoRef.current.pause();
+    onOpen();
+  };
 
   useEffect(() => {
     return () => {
@@ -30,33 +42,34 @@ export function EnvelopeIntro({ onOpen }: EnvelopeIntroProps) {
       const playPromise = video.play();
       if (playPromise !== undefined) {
         playPromise.catch(() => {
-          onOpen();
+          finishIntro();
         });
       }
     }
 
+    // Video timeUpdate မအလုပ်လုပ်ပါက အရန် Timer ဖြင့် ပိတ်မည်
     fallbackTimerRef.current = setTimeout(() => {
-      onOpen();
-    }, 11500);
+      finishIntro();
+    }, (OPEN_AT_SECONDS + 0.8) * 1000);
   };
 
-  const handleVideoEnded = () => {
-    if (fallbackTimerRef.current) clearTimeout(fallbackTimerRef.current);
-    onOpen();
+  const handleTimeUpdate = () => {
+    const video = videoRef.current;
+    if (video && video.currentTime >= OPEN_AT_SECONDS) {
+      finishIntro();
+    }
   };
 
   const handleSkip = (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (fallbackTimerRef.current) clearTimeout(fallbackTimerRef.current);
-    if (videoRef.current) videoRef.current.pause();
-    onOpen();
+    finishIntro();
   };
 
   return (
     <motion.div
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.75, ease: "easeInOut" }}
+      transition={{ duration: 0.7, ease: "easeInOut" }}
       onClick={handleStartIntro}
       className="fixed inset-0 z-[80] flex cursor-pointer items-center justify-center overflow-hidden bg-[#EDE5D5]"
     >
@@ -76,18 +89,23 @@ export function EnvelopeIntro({ onOpen }: EnvelopeIntroProps) {
         muted
         playsInline
         preload="auto"
-        onEnded={handleVideoEnded}
+        onTimeUpdate={handleTimeUpdate}
+        onEnded={finishIntro}
         className={`absolute inset-0 z-0 h-full w-full object-contain md:object-cover transition-opacity duration-300 ${
           isPlaying ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       />
 
-      {/* Video ပြီးခါနီး အငွေ့လေးများ တက်လာမည့် အလွှာ */}
+      {/* စာအိတ်ပွင့်ခါနီး (၄.၂ စက္ကန့်တွင်) အငွေ့လေး စတက်လာမည့် အလွှာ */}
       {isPlaying && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1.5, delay: 8.2, ease: [0.22, 1, 0.36, 1] }}
+          transition={{
+            duration: 1.2,
+            delay: Math.max(0, OPEN_AT_SECONDS - 1.3),
+            ease: [0.22, 1, 0.36, 1],
+          }}
           className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
         >
           <div className="absolute inset-0 bg-[#FAF6EE]/95 backdrop-blur-md" />
