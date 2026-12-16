@@ -219,7 +219,7 @@ export function PhotoAlbum() {
                 </div>
 
                 {/* ကြိုးတန်းပေါ်တွင် ကလစ်လေးများဖြင့် ချိတ်ဆွဲထားသော Polaroid ဓာတ်ပုံ ၃ ပုံ */}
-                <div className="-mt-2.5 grid grid-cols-1 gap-7 px-3 sm:grid-cols-3 sm:gap-6 sm:px-6">
+                <div className="grid grid-cols-3 gap-2 sm:gap-4 md:gap-6">
                   {rowPhotos.map((photo, colIndex) => {
                     const globalIndex = rowIndex * 3 + colIndex;
 
@@ -247,8 +247,8 @@ export function PhotoAlbum() {
                           aria-hidden="true"
                           className="relative z-20 flex flex-col items-center"
                         >
-                          <div className="h-6 w-2.5 rounded-[2px] border border-[#7D5E2A] bg-gradient-to-b from-[#D7B36A] via-[#B88E3D] to-[#8E6B29] shadow-[0_3px_6px_rgba(30,24,18,0.28)]">
-                            <div className="mx-auto mt-2.5 h-[1.5px] w-full bg-[#4A3818]/60" />
+                          <div className="h-4 w-2 rounded-[2px] border border-[#7D5E2A] bg-gradient-to-b from-[#D7B36A] via-[#B88E3D] to-[#8E6B29] shadow-[0_3px_6px_rgba(30,24,18,0.28)] sm:h-6 sm:w-2.5">
+                            <div className="mx-auto mt-1.5 h-[1.5px] w-full bg-[#4A3818]/60 sm:mt-2.5" />
                           </div>
                         </div>
 
@@ -256,7 +256,7 @@ export function PhotoAlbum() {
                         <button
                           type="button"
                           onClick={() => setLightboxIndex(globalIndex)}
-                          className="group relative -mt-2 w-full max-w-[290px] rounded-[4px] border border-[#E5DCC9] bg-[#FFFFFF] p-2.5 pb-4 text-left shadow-[0_18px_42px_rgba(38,30,22,0.13)] transition-shadow hover:shadow-[0_24px_52px_rgba(30,59,47,0.18)] focus:outline-none sm:max-w-none sm:p-3 sm:pb-4.5"
+                          className="group relative -mt-1.5 w-full rounded-[4px] border border-[#E5DCC9] bg-[#FFFFFF] p-1.5 pb-2 text-left shadow-[0_12px_28px_rgba(38,30,22,0.12)] transition-shadow hover:shadow-[0_24px_52px_rgba(30,59,47,0.18)] focus:outline-none sm:-mt-2 sm:p-3 sm:pb-4.5 sm:shadow-[0_18px_42px_rgba(38,30,22,0.13)]"
                         >
                           <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#EFE8DA]">
                             <img
@@ -269,17 +269,17 @@ export function PhotoAlbum() {
 
                             {/* Hover Overlay */}
                             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1E3B2F]/55 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                            <span className="pointer-events-none absolute right-2.5 bottom-2.5 flex h-7 w-7 items-center justify-center rounded-full border border-[#C6A25A]/80 bg-[#1E3B2F]/85 text-[#FAF6EE] opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                            <span className="pointer-events-none absolute right-2.5 bottom-2.5 hidden h-7 w-7 items-center justify-center rounded-full border border-[#C6A25A]/80 bg-[#1E3B2F]/85 text-[#FAF6EE] opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:flex">
                               <Expand size={12} />
                             </span>
                           </div>
 
                           {/* Postcard Bottom Caption + Stop Number */}
-                          <div className="mt-3 flex items-center justify-between gap-2 px-1">
-                            <span className="truncate font-serif italic text-xs text-[#4A3F35]">
+                          <div className="mt-1.5 flex items-center justify-between gap-1 px-0.5 sm:mt-3 sm:gap-2 sm:px-1">
+                            <span className="truncate font-serif italic text-[9px] leading-tight text-[#4A3F35] sm:text-xs">
                               {t(photo.captionEn, photo.captionMy)}
                             </span>
-                            <span className="shrink-0 rounded-full border border-[#C6A25A]/55 bg-[#FAF6EE] px-2 py-0.5 font-mono text-[8px] font-semibold tracking-wider text-[#8E6E35]">
+                            <span className="hidden shrink-0 rounded-full border border-[#C6A25A]/55 bg-[#FAF6EE] px-2 py-0.5 font-mono text-[8px] font-semibold tracking-wider text-[#8E6E35] sm:inline-block">
                               #{String(photo.id).padStart(2, "0")}
                             </span>
                           </div>
