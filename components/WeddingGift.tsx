@@ -24,7 +24,7 @@ const KPAY_ACCOUNTS: KpayAccount[] = [
     roleMy: "သတို့သမီး",
     nameEn: "Dr. Nay Yee Yee Htoo",
     nameMy: "ဒေါက်တာနေရီရီထူး",
-    accountNumber: "09-XXX-XXX-XXX", // ဒီနေရာမှာ သတို့သမီး KPay ဖုန်းနံပါတ်အစစ် ထည့်ပါ
+    accountNumber: "095323155", // ဒီနေရာမှာ သတို့သမီး KPay ဖုန်းနံပါတ်အစစ် ထည့်ပါ
     primaryQr: "/kpay-bride.jpg",
     fallbackQr: "/kpay-qr.jpg",
   },
@@ -34,7 +34,7 @@ const KPAY_ACCOUNTS: KpayAccount[] = [
     roleMy: "သတို့သား",
     nameEn: "Dithar Kyaw",
     nameMy: "ဒီသာကျော်",
-    accountNumber: "09-XXX-XXX-XXX", // ဒီနေရာမှာ သတို့သား KPay ဖုန်းနံပါတ်အစစ် ထည့်ပါ
+    accountNumber: "095393122", // ဒီနေရာမှာ သတို့သား KPay ဖုန်းနံပါတ်အစစ် ထည့်ပါ
     primaryQr: "/kpay-groom.jpg",
     fallbackQr: "/kpay-qr.jpg",
   },
