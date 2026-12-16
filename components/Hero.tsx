@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useLanguage } from "./LanguageContext";
 
@@ -11,42 +12,60 @@ const LUXURY_EASE = [0.22, 1, 0.36, 1] as const;
 
 export function Hero({ isRevealed = true }: HeroProps) {
   const { t } = useLanguage();
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
 
   return (
     <section
       id="hero"
       className="relative flex min-h-[100svh] w-full flex-col items-center justify-between overflow-hidden bg-[#ECE5D8] px-4 pt-16 pb-10 text-center sm:pt-24 sm:pb-12 md:pt-28"
     >
-      {/* ၁။ ဝါးနေရာမှ ကြည်လင်လာပြီး ခန်းမထဲ လမ်းလျှောက်တိုးဝင်သွားသလို Zoom-in ဝင်မည့် နောက်ခံပုံ */}
+      {/* ၁။ ဝါးနေရာမှ ကြည်လင်လာပြီး ဖုန်းမှာ ကား ၂ စီးကို ဝေ့ကြည့်ရင်း ပန်းမုခ်ဦးထဲ တိုးဝင်သွားမည့် နောက်ခံပုံ */}
       <motion.div
         initial={{
           scale: 1.0,
-          y: 12,
+          backgroundPosition: isMobile ? "22% 45%" : "50% 45%",
           filter: "blur(12px) brightness(1.06)",
         }}
         animate={
           isRevealed
-            ? {
-                scale: 1.12,
-                y: 0,
-                filter: "blur(0px) brightness(1)",
-              }
+            ? isMobile
+              ? {
+                  scale: [1.0, 1.04, 1.08, 1.12],
+                  backgroundPosition: ["20% 45%", "80% 45%", "50% 45%"],
+                  filter: "blur(0px) brightness(1)",
+                }
+              : {
+                  scale: 1.12,
+                  backgroundPosition: "50% 45%",
+                  filter: "blur(0px) brightness(1)",
+                }
             : {
                 scale: 1.0,
-                y: 12,
+                backgroundPosition: isMobile ? "22% 45%" : "50% 45%",
                 filter: "blur(12px) brightness(1.06)",
               }
         }
         transition={{
-          scale: { duration: 6.0, ease: LUXURY_EASE },
-          y: { duration: 6.0, ease: LUXURY_EASE },
-          filter: { duration: 2.4, delay: 0.25, ease: "easeOut" },
+          scale: { duration: 7.5, ease: LUXURY_EASE },
+          backgroundPosition: {
+            duration: 7.5,
+            times: [0, 0.48, 1],
+            ease: "easeInOut",
+          },
+          filter: { duration: 2.2, delay: 0.25, ease: "easeOut" },
         }}
         style={{
           backgroundImage: `url("/hero-bg.jpg")`,
           transformOrigin: "50% 45%",
         }}
-        className="pointer-events-none absolute inset-0 z-0 bg-cover bg-[center_45%] bg-no-repeat will-change-transform"
+        className="pointer-events-none absolute inset-0 z-0 bg-cover bg-no-repeat will-change-transform"
       />
 
       {/* ၂။ ဖုံးအုပ်ထားသော မြူခိုးအငွေ့များ ဘယ်ညာသို့ လွင့်ပါးကွယ်ပျောက်သွားမည့် Veil */}
