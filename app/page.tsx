@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import { BlessingMessage } from "@/components/BlessingMessage";
 import { Countdown } from "@/components/Countdown";
-import { BotanicalAmbience } from "@/components/BotanicalAmbience";
 import { EnvelopeIntro } from "@/components/EnvelopeIntro";
 import { Hero } from "@/components/Hero";
 import { LanguageProvider, useLanguage } from "@/components/LanguageContext";
@@ -42,8 +41,6 @@ function InvitationExperience() {
         )}
       </AnimatePresence>
 
-      {opened && <BotanicalAmbience />}
-
       {/* စာအိတ်ပွင့်သည်နှင့် လမ်းလျှောက်ဝင်သွားသလို Zoom-in ဝင်ပြီး Hero ပေါ်လာမည် */}
       <Hero isRevealed={opened} />
 
@@ -58,7 +55,7 @@ function InvitationExperience() {
           <Rsvp />
           <BlessingMessage />
           <LoveNote />
-          <Footer/>
+          <Footer />
           <footer className="studio-footer">
             <div className="flex flex-col items-center justify-center gap-1">
               <span
