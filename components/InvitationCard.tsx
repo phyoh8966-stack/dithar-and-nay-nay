@@ -151,7 +151,6 @@ export function InvitationCard() {
                   }}
                   className="text-3xl leading-none text-[#1E3B2F]"
                 >
-                  Maung Dithar Kyaw
                 </p>
                 <p className="mt-1.5 text-sm font-bold text-[#1E3B2F]">
                   မောင်ဒီသာကျော်{" "}
@@ -194,7 +193,6 @@ export function InvitationCard() {
                   }}
                   className="text-3xl leading-none text-[#1E3B2F]"
                 >
-                  Dr. Nay Yee Yee Htoo
                 </p>
                 <p className="mt-1.5 text-sm font-bold text-[#1E3B2F]">
                   ဒေါက်တာနေရီရီထူး{" "}
