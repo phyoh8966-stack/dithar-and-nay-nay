@@ -15,25 +15,25 @@ export function Hero({ isRevealed = true }: HeroProps) {
   return (
     <section
       id="hero"
-      className="relative flex min-h-[100svh] w-full flex-col items-center justify-between overflow-hidden bg-[#ECE5D8] px-4 pt-36 pb-10 text-center sm:pt-32 sm:pb-12 md:pt-28"
+      className="relative flex aspect-[16/10] w-full flex-col items-center justify-between overflow-hidden bg-[#ECE5D8] px-3 pt-5 pb-3 text-center sm:aspect-[16/9] sm:px-4 sm:pt-10 sm:pb-6 md:aspect-auto md:min-h-screen md:pt-28 md:pb-12"
     >
       {/* ၁။ ဝါးနေရာမှ ကြည်လင်လာပြီး ခန်းမထဲ တည့်တည့် လမ်းလျှောက်တိုးဝင်သွားသလို Zoom-in ဝင်မည့် နောက်ခံပုံ */}
       <motion.div
         initial={{
           scale: 1.0,
-          y: 12,
+          y: 8,
           filter: "blur(12px) brightness(1.06)",
         }}
         animate={
           isRevealed
             ? {
-                scale: 1.12,
+                scale: 1.1,
                 y: 0,
                 filter: "blur(0px) brightness(1)",
               }
             : {
                 scale: 1.0,
-                y: 12,
+                y: 8,
                 filter: "blur(12px) brightness(1.06)",
               }
         }
@@ -46,7 +46,7 @@ export function Hero({ isRevealed = true }: HeroProps) {
           backgroundImage: `url("/hero-bg.jpg")`,
           transformOrigin: "50% 45%",
         }}
-        className="pointer-events-none absolute inset-0 z-0 bg-cover bg-[center_45%] bg-no-repeat will-change-transform"
+        className="pointer-events-none absolute inset-0 z-0 bg-cover bg-center bg-no-repeat will-change-transform"
       />
 
       {/* ၂။ ဖုံးအုပ်ထားသော မြူခိုးအငွေ့များ ဘယ်ညာသို့ လွင့်ပါးကွယ်ပျောက်သွားမည့် Veil */}
@@ -96,18 +96,18 @@ export function Hero({ isRevealed = true }: HeroProps) {
         transition={{ duration: 1.2, delay: 1.6, ease: LUXURY_EASE }}
         style={{
           background:
-            "radial-gradient(ellipse 68% 42% at 50% 42%, rgba(255, 253, 249, 0.88) 0%, rgba(255, 253, 249, 0.45) 60%, rgba(255, 253, 249, 0) 100%)",
+            "radial-gradient(ellipse 46% 36% at 50% 38%, rgba(255, 253, 249, 0.86) 0%, rgba(255, 253, 249, 0.42) 58%, rgba(255, 253, 249, 0) 100%)",
         }}
         className="pointer-events-none absolute inset-0 z-0"
       />
 
-      {/* ၄။ အငွေ့များ ပြယ်သွားပြီးမှ တစ်ကြောင်းချင်း ပေါ်လာမည့် စုံတွဲအမည်နှင့် နေ့ရက် (မုခ်ဦးအလယ်တည့်တည့်) */}
-      <div className="relative z-10 mx-auto mt-4 flex w-full max-w-2xl flex-col items-center justify-center text-center sm:mt-4">
+      {/* ၄။ အငွေ့များ ပြယ်သွားပြီးမှ တစ်ကြောင်းချင်း ပေါ်လာမည့် စုံတွဲအမည်နှင့် နေ့ရက် */}
+      <div className="relative z-10 mx-auto mt-1 flex w-full max-w-2xl flex-col items-center justify-center text-center sm:mt-3 md:mt-4">
         <motion.p
           initial={{ opacity: 0, y: 14 }}
           animate={isRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
           transition={{ duration: 0.9, delay: 1.9, ease: LUXURY_EASE }}
-          className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#4A3F35] sm:text-xs sm:tracking-[0.34em]"
+          className="text-[7px] font-medium uppercase tracking-[0.26em] text-[#4A3F35] sm:text-[10px] md:text-xs md:tracking-[0.34em]"
         >
           {t("TOGETHER WITH OUR FAMILIES", "နှစ်ဖက်သောမိဘများနှင့်အတူ")}
         </motion.p>
@@ -124,7 +124,7 @@ export function Hero({ isRevealed = true }: HeroProps) {
             fontFamily: "'Pinyon Script', 'Monsieur La Doulaise', cursive",
             textShadow: "0 2px 18px rgba(255, 253, 249, 0.98)",
           }}
-          className="mt-2.5 text-4xl font-normal leading-tight text-[#1E3B2F] sm:mt-3.5 sm:text-5xl md:text-6xl"
+          className="mt-1 text-2xl font-normal leading-tight text-[#1E3B2F] sm:mt-2 sm:text-4xl md:mt-3.5 md:text-6xl"
         >
           {t("Maung Dithar Kyaw", "မောင်ဒီသာကျော်")}
         </motion.h1>
@@ -139,7 +139,7 @@ export function Hero({ isRevealed = true }: HeroProps) {
             fontFamily: "'Pinyon Script', cursive",
             textShadow: "0 2px 14px rgba(255, 253, 249, 0.98)",
           }}
-          className="my-0.5 text-2xl text-[#6E5A47] sm:text-3xl"
+          className="my-0 text-sm text-[#6E5A47] sm:text-xl md:my-0.5 md:text-3xl"
         >
           &amp;
         </motion.span>
@@ -156,7 +156,7 @@ export function Hero({ isRevealed = true }: HeroProps) {
             fontFamily: "'Pinyon Script', 'Monsieur La Doulaise', cursive",
             textShadow: "0 2px 18px rgba(255, 253, 249, 0.98)",
           }}
-          className="text-4xl font-normal leading-tight text-[#1E3B2F] sm:text-5xl md:text-6xl"
+          className="text-2xl font-normal leading-tight text-[#1E3B2F] sm:text-4xl md:text-6xl"
         >
           {t("Dr. Nay Yee Yee Htoo", "ဒေါက်တာနေရီရီထူး")}
         </motion.h1>
@@ -167,7 +167,7 @@ export function Hero({ isRevealed = true }: HeroProps) {
             isRevealed ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0 }
           }
           transition={{ duration: 0.6, delay: 3.05, ease: LUXURY_EASE }}
-          className="mt-2 text-[10px] text-[#4A3F35]"
+          className="mt-1 text-[8px] text-[#4A3F35] md:mt-2.5 md:text-[10px]"
         >
           ♥
         </motion.span>
@@ -179,7 +179,7 @@ export function Hero({ isRevealed = true }: HeroProps) {
           style={{
             textShadow: "0 1px 12px rgba(255, 253, 249, 0.98)",
           }}
-          className="mt-1.5 text-[10px] font-medium uppercase tracking-[0.26em] text-[#2A211C] sm:mt-2 sm:text-xs sm:tracking-[0.3em]"
+          className="mt-0.5 text-[7px] font-medium uppercase tracking-[0.22em] text-[#2A211C] sm:text-[10px] md:mt-2 md:text-xs md:tracking-[0.3em]"
         >
           {t(
             "SUNDAY, 3 JANUARY 2027",
@@ -194,7 +194,7 @@ export function Hero({ isRevealed = true }: HeroProps) {
           style={{
             textShadow: "0 1px 12px rgba(255, 253, 249, 0.98)",
           }}
-          className="mt-1 font-serif italic text-xs text-[#4A3F35] sm:text-sm"
+          className="mt-0.5 font-serif italic text-[8px] text-[#4A3F35] sm:text-xs md:mt-1 md:text-sm"
         >
           ◆ Lotte Hotel Yangon · 6 PM - 9 PM ◆
         </motion.p>
@@ -206,7 +206,7 @@ export function Hero({ isRevealed = true }: HeroProps) {
         animate={isRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
         transition={{ duration: 0.85, delay: 3.8, ease: LUXURY_EASE }}
         href="#countdown"
-        className="relative z-10 mx-auto flex flex-col items-center gap-2 text-[#FAF6EE] drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)] transition hover:opacity-80"
+        className="relative z-10 mx-auto hidden flex-col items-center gap-2 text-[#FAF6EE] drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)] transition hover:opacity-80 md:flex"
       >
         <span className="text-[9px] font-medium uppercase tracking-[0.34em]">
           {t("SCROLL", "အောက်သို့")}
