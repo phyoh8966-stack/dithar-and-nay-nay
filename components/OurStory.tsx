@@ -469,7 +469,7 @@ export function OurStory() {
             transition={{ duration: 0.8, ease: LUXURY_EASE }}
             className="inline-block text-[10px] font-medium uppercase tracking-[0.36em] text-[#7D6B56] sm:text-xs"
           >
-            {t("DITHAR & NAY YEE", "ဒီသာကျော် နှင့် နေရီရီထူး")}
+            {t("DITHAR & NAY YI", "ဒီသာကျော် နှင့် နေရီရီထူး")}
           </motion.span>
 
           <motion.h2
@@ -569,14 +569,14 @@ export function OurStory() {
                 ))}
               </div>
 
-              {/* Scroll ဆွဲတိုင်း မောင်းဆင်းမည့် GT ပြိုင်ကားလေး */}
+              {/* Scroll ဆွဲတိုင်း မောင်းဆင်းမည့် DTK Luxury Semi-Truck လေး */}
               <motion.div
                 style={{ top: carPosition }}
                 className="absolute left-1/2 z-30 -translate-x-1/2 -translate-y-1/2"
               >
                 <svg
-                  viewBox="0 0 64 118"
-                  className="h-16 w-9 drop-shadow-[0_8px_12px_rgba(0,0,0,0.45)] sm:h-20 sm:w-11 md:h-24 md:w-13"
+                  viewBox="0 0 64 132"
+                  className="h-20 w-10 drop-shadow-[0_8px_12px_rgba(0,0,0,0.45)] sm:h-24 sm:w-12 md:h-28 md:w-14"
                   fill="none"
                 >
                   <defs>
@@ -587,100 +587,146 @@ export function OurStory() {
                       x2="0"
                       y2="1"
                     >
-                      <stop offset="0%" stopColor="#FFF3C4" stopOpacity="0.65" />
+                      <stop offset="0%" stopColor="#FFF3C4" stopOpacity="0.7" />
                       <stop offset="100%" stopColor="#FFF3C4" stopOpacity="0" />
                     </linearGradient>
                   </defs>
+
+                  {/* ရှေ့မီးကြီး အလင်းတန်း */}
                   <polygon
-                    points="15,92 6,118 27,118 23,92"
+                    points="14,106 5,132 26,132 22,106"
                     fill="url(#headlightBeam)"
                   />
                   <polygon
-                    points="41,92 37,118 58,118 49,92"
+                    points="42,106 38,132 59,132 50,106"
                     fill="url(#headlightBeam)"
                   />
+
+                  {/* အနောက် ကုန်တင်တွဲ (Cargo Trailer) */}
                   <rect
                     x="13"
-                    y="8"
+                    y="6"
                     width="38"
-                    height="5"
-                    rx="2.5"
+                    height="56"
+                    rx="4"
+                    fill="#1E3B2F"
+                    stroke="#D8B66D"
+                    strokeWidth="1.7"
+                  />
+                  {/* Trailer ခေါင်မိုး ရွှေရောင်လိုင်းများ */}
+                  <line
+                    x1="19"
+                    y1="10"
+                    x2="19"
+                    y2="58"
+                    stroke="#C6A25A"
+                    strokeOpacity="0.55"
+                    strokeWidth="1"
+                  />
+                  <line
+                    x1="32"
+                    y1="10"
+                    x2="32"
+                    y2="58"
+                    stroke="#E5C675"
+                    strokeOpacity="0.85"
+                    strokeWidth="1.6"
+                  />
+                  <line
+                    x1="45"
+                    y1="10"
+                    x2="45"
+                    y2="58"
+                    stroke="#C6A25A"
+                    strokeOpacity="0.55"
+                    strokeWidth="1"
+                  />
+                  {/* Trailer နောက်မီးနီ */}
+                  <rect x="16" y="6.5" width="7" height="2" rx="1" fill="#E05A47" />
+                  <rect x="41" y="6.5" width="7" height="2" rx="1" fill="#E05A47" />
+
+                  {/* ခေါင်းတွဲနှင့် နောက်တွဲ ချိတ်ဆက်တံ */}
+                  <rect
+                    x="22"
+                    y="62"
+                    width="20"
+                    height="6"
+                    rx="1.5"
                     fill="#142920"
                     stroke="#C6A25A"
-                    strokeWidth="1.2"
+                    strokeWidth="1"
                   />
-                  <ellipse
-                    cx="9"
-                    cy="54"
-                    rx="3.5"
-                    ry="2"
+
+                  {/* ဘေးကြည့်မှန် ၂ ဖက် */}
+                  <rect
+                    x="7"
+                    y="84"
+                    width="4"
+                    height="6"
+                    rx="1.5"
                     fill="#1E3B2F"
                     stroke="#C6A25A"
                     strokeWidth="1"
                   />
-                  <ellipse
-                    cx="55"
-                    cy="54"
-                    rx="3.5"
-                    ry="2"
+                  <rect
+                    x="53"
+                    y="84"
+                    width="4"
+                    height="6"
+                    rx="1.5"
                     fill="#1E3B2F"
                     stroke="#C6A25A"
                     strokeWidth="1"
                   />
+
+                  {/* Truck ခေါင်းခန်း (Tractor Cab) */}
                   <path
-                    d="M15 12 C15 8, 22 6, 32 6 C42 6, 49 8, 49 12 L52 34 C53 45, 53 62, 51 74 L49 88 C48 93, 42 96, 32 96 C22 96, 16 93, 15 88 L13 74 C11 62, 11 45, 12 34 Z"
-                    fill="#1E3B2F"
+                    d="M14 68 C14 65, 18 64, 32 64 C46 64, 50 65, 50 68 L52 94 C52 101, 47 105, 32 105 C17 105, 12 101, 12 94 Z"
+                    fill="#172F25"
                     stroke="#D8B66D"
                     strokeWidth="1.8"
                   />
+
+                  {/* ခေါင်းခန်း ခေါင်မိုး ရွှေရောင်အနားကွပ် */}
                   <rect
-                    x="28.5"
-                    y="8"
-                    width="2.3"
-                    height="86"
-                    fill="#E5C675"
-                    fillOpacity="0.85"
-                  />
-                  <rect
-                    x="33.2"
-                    y="8"
-                    width="2.3"
-                    height="86"
-                    fill="#E5C675"
-                    fillOpacity="0.85"
-                  />
-                  <path
-                    d="M20 20 C24 17, 40 17, 44 20 L42 32 C38 30, 26 30, 22 32 Z"
-                    fill="#101D17"
-                    stroke="#C6A25A"
-                    strokeWidth="0.9"
-                  />
-                  <rect
-                    x="20"
-                    y="33"
-                    width="24"
-                    height="21"
-                    rx="6"
+                    x="18"
+                    y="68"
+                    width="28"
+                    height="17"
+                    rx="4"
                     fill="#26493A"
-                    stroke="#C6A25A"
-                    strokeWidth="0.9"
-                  />
-                  <path
-                    d="M19 54 C24 52, 40 52, 45 54 L47 67 C41 64, 23 64, 17 67 Z"
-                    fill="#101D17"
                     stroke="#C6A25A"
                     strokeWidth="1"
                   />
-                  <path
-                    d="M25 76 L39 76"
-                    stroke="#C6A25A"
-                    strokeWidth="1.2"
-                    strokeLinecap="round"
+                  {/* ခေါင်းခန်း အလယ် ရွှေမျဉ်း */}
+                  <rect
+                    x="30.8"
+                    y="66"
+                    width="2.4"
+                    height="37"
+                    fill="#E5C675"
+                    fillOpacity="0.85"
                   />
-                  <ellipse cx="19" cy="91" rx="3.2" ry="1.8" fill="#FFF8DC" />
-                  <ellipse cx="45" cy="91" rx="3.2" ry="1.8" fill="#FFF8DC" />
-                  <rect x="17" y="9" width="6" height="2" rx="1" fill="#E05A47" />
-                  <rect x="41" y="9" width="6" height="2" rx="1" fill="#E05A47" />
+
+                  {/* Truck ရှေ့လေကာမှန် */}
+                  <path
+                    d="M17 86 C22 84.5, 42 84.5, 47 86 L49 94 C42 92.5, 22 92.5, 15 94 Z"
+                    fill="#0E1A14"
+                    stroke="#C6A25A"
+                    strokeWidth="1"
+                  />
+
+                  {/* ရှေ့ဘန်ပါနှင့် မီးကြီး ၂ လုံး */}
+                  <rect
+                    x="14"
+                    y="102"
+                    width="36"
+                    height="3.5"
+                    rx="1.5"
+                    fill="#C6A25A"
+                  />
+                  <ellipse cx="18" cy="103.5" rx="3.2" ry="1.6" fill="#FFF8DC" />
+                  <ellipse cx="46" cy="103.5" rx="3.2" ry="1.6" fill="#FFF8DC" />
                 </svg>
               </motion.div>
             </div>

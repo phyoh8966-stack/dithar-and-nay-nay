@@ -289,7 +289,7 @@ export function InvitationCard() {
               )}
             </div>
             <span className="mt-1.5 font-mono text-[9px] tracking-[0.35em] text-[#8E6E35]">
-              DITHAR ♥ NAY YEE · 03.01.2027 · YANGON
+              DITHAR ♥ NAY YI · 03.01.2027 · YANGON
             </span>
           </div>
         </div>

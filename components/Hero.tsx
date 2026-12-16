@@ -139,7 +139,7 @@ export function Hero({ isRevealed = true }: HeroProps) {
           }}
           className="mt-2.5 text-4xl font-normal leading-tight text-[#1E3B2F] sm:mt-3.5 sm:text-5xl md:text-6xl"
         >
-          {t("Maung Dithar Kyaw", "မောင်ဒီသာကျော်")}
+          {t("Dithar Kyaw", "ဒီသာကျော်")}
         </motion.h1>
 
         <motion.span
@@ -171,7 +171,7 @@ export function Hero({ isRevealed = true }: HeroProps) {
           }}
           className="text-4xl font-normal leading-tight text-[#1E3B2F] sm:text-5xl md:text-6xl"
         >
-          {t("Dr. Nay Yee Yee Htoo", "ဒေါက်တာနေရီရီထူး")}
+          {t("Dr. Nay Yi Yi Htoo", "ဒေါက်တာနေရီရီထူး")}
         </motion.h1>
 
         <motion.span

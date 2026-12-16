@@ -26,7 +26,7 @@ const initialBlessings: Blessing[] = [
     relation: "Family Friends",
     relationMy: "မိသားစုမိတ်ဆွေ",
     message:
-      "Wishing Maung Dithar Kyaw and Dr. Nay Yee Yee Htoo a lifetime filled with warmth, laughter, and endless love. May your home always be blessed.",
+      "Wishing Dithar Kyaw and Dr. Nay Yi Yi Htoo a lifetime filled with warmth, laughter, and endless love. May your home always be blessed.",
     messageMy:
       "မောင်ဒီသာကျော် နှင့် ဒေါက်တာနေရီရီထူး တို့ ဇနီးမောင်နှံ အိုအောင်မင်းအောင် ပေါင်းသင်းရပြီး ပျော်ရွှင်ချမ်းမြေ့သော မိသားစုဘဝလေးကို ပိုင်ဆိုင်နိုင်ပါစေကြောင်း ဆုမွန်ကောင်းတောင်းအပ်ပါသည်။",
     tilt: -1.4,
@@ -321,7 +321,7 @@ export function BlessingMessage() {
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 placeholder={t(
-                  "Write your warm wishes for Maung Dithar Kyaw & Dr. Nay Yee Yee Htoo...",
+                  "Write your warm wishes for Dithar Kyaw & Dr. Nay Yi Yi Htoo...",
                   "မောင်ဒီသာကျော် နှင့် ဒေါက်တာနေရီရီထူး တို့အတွက် ဆုတောင်းစကား ရေးသားပါ..."
                 )}
                 className="w-full rounded-xl border border-[#DFD4C0] bg-[#FAF6EE]/60 px-4 py-2.5 text-sm text-[#2A211C] outline-none transition focus:border-[#C6A25A] focus:bg-white"

@@ -40,7 +40,7 @@ export function Footer() {
           }}
           className="mt-2 text-3xl text-[#1E3B2F] sm:text-4xl"
         >
-          Dithar &amp; Nay Yee
+          Dithar &amp; NAY YI
         </p>
 
         <p

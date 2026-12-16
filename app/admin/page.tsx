@@ -79,7 +79,7 @@ export default function AdminRsvpPage() {
             <Lock size={20} />
           </div>
           <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8E6E35]">
-            DITHAR &amp; NAY YEE · ADMIN
+            DITHAR &amp; NAY YI · ADMIN
           </p>
           <h1 className="mt-1 font-serif text-2xl text-[#1E3B2F]">
             RSVP Guest Dashboard
@@ -139,7 +139,7 @@ export default function AdminRsvpPage() {
               03 JAN 2027 · LOTTE HOTEL YANGON
             </p>
             <h1 className="mt-1 font-serif text-3xl text-[#1E3B2F]">
-              Dithar &amp; Nay Yee — RSVP List
+              Dithar &amp; NAY YI — RSVP List
             </h1>
           </div>
 

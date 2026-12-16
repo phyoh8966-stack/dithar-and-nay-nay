@@ -22,7 +22,7 @@ const KPAY_ACCOUNTS: KpayAccount[] = [
     id: "bride",
     roleEn: "THE BRIDE",
     roleMy: "သတို့သမီး",
-    nameEn: "Dr. Nay Yee Yee Htoo",
+    nameEn: "Dr. Nay Yi Yi Htoo",
     nameMy: "ဒေါက်တာနေရီရီထူး",
     accountNumber: "095323155", // ဒီနေရာမှာ သတို့သမီး KPay ဖုန်းနံပါတ်အစစ် ထည့်ပါ
     primaryQr: "/kpay-bride.jpg",
