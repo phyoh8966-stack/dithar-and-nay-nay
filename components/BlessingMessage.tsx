@@ -17,9 +17,7 @@ interface Blessing {
 
 const LUXURY_EASE = [0.22, 1, 0.36, 1] as const;
 
-const FIREBASE_DB_URL =
-  "https://dithar-naynay-default-rtdb.asia-southeast1.firebasedatabase.app";
-const BLESSINGS_ENDPOINT = `${FIREBASE_DB_URL}/dithar_nayyee_blessings.json`;
+const BLESSINGS_ENDPOINT = "/api/blessings";
 
 const initialBlessings: Blessing[] = [
   {
