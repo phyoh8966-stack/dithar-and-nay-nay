@@ -358,11 +358,11 @@ export function OurStory() {
         onClick={() =>
           setLightboxState({ items: galleryList, index: originalIndex })
         }
-        className={`group relative w-full rounded-[4px] border border-[#E6DEC8] bg-[#FFFFFF] p-2.5 pb-4 text-left shadow-[0_18px_40px_rgba(38,30,22,0.13)] focus:outline-none sm:p-3 sm:pb-5 ${
+        className={`group relative w-full rounded-[4px] border border-[#E6DEC8] bg-[#FFFFFF] p-2 pb-3.5 text-left shadow-[0_18px_40px_rgba(38,30,22,0.13)] focus:outline-none sm:p-3 sm:pb-5 ${
           photo.isLandscape ? "max-w-[315px]" : "max-w-[275px]"
         }`}
       >
-        <span className="pointer-events-none absolute -top-2.5 left-1/2 z-10 h-4 w-14 -translate-x-1/2 rotate-[0.8deg] bg-[#E8DEC8]/90 shadow-2xs" />
+        <span className="pointer-events-none absolute -top-2.5 left-1/2 z-10 h-4 w-12 -translate-x-1/2 rotate-[0.8deg] bg-[#E8DEC8]/90 shadow-2xs sm:w-14" />
 
         <div
           className={`relative w-full overflow-hidden bg-[#EFE8DA] ${
@@ -378,11 +378,11 @@ export function OurStory() {
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1E3B2F]/20 via-transparent to-transparent opacity-50 transition-opacity group-hover:opacity-15" />
         </div>
 
-        <div className="mt-3 flex items-center justify-between px-1">
-          <span className="font-serif italic text-xs text-[#4A3F35]">
+        <div className="mt-2.5 flex items-center justify-between gap-1 px-0.5 sm:mt-3 sm:px-1">
+          <span className="line-clamp-1 font-serif italic text-[11px] text-[#4A3F35] sm:text-xs">
             {photo.label}
           </span>
-          <span className="text-[9px] font-medium tracking-[0.22em] text-[#9A8567]">
+          <span className="shrink-0 text-[9px] font-medium tracking-[0.2em] text-[#9A8567]">
             {String(originalIndex + 1).padStart(2, "0")}
           </span>
         </div>
@@ -390,7 +390,7 @@ export function OurStory() {
     );
   };
 
-  // ကားလမ်းမ ဘယ်/ညာ တစ်လှည့်စီ စီပေးမည့် Polaroid Gallery
+  // ကားလမ်းမ (အလယ်တည့်တည့်) ဘယ်/ညာ နှစ်ဖက်ခွဲ Polaroid Gallery
   const renderRoadPolaroidGallery = (
     photos: StoryPhotoItem[],
     startSide: "left" | "right" = "left"
@@ -411,6 +411,7 @@ export function OurStory() {
 
     return (
       <>
+        {/* Desktop (md+) */}
         <div className="mt-12 hidden md:grid md:grid-cols-[1fr_84px_1fr] md:items-start md:gap-8">
           <div
             className={`flex flex-col items-end gap-12 pr-4 ${
@@ -435,19 +436,20 @@ export function OurStory() {
           </div>
         </div>
 
-        <div className="mt-9 grid grid-cols-[36px_1fr] gap-3 md:hidden">
+        {/* Mobile (< md): အလယ်ကားလမ်းဘေး ဘယ်/ညာ နှစ်ဖက်ခွဲ */}
+        <div className="relative z-10 mt-8 grid grid-cols-[1fr_44px_1fr] items-start gap-2 md:hidden">
+          <div className="flex flex-col items-end gap-4">
+            {firstGroup.map(({ photo, originalIndex }) =>
+              renderPolaroidCard(photo, originalIndex, visiblePhotos)
+            )}
+          </div>
+
           <div />
-          <div className="grid grid-cols-2 items-start gap-3">
-            <div className="flex flex-col gap-5">
-              {firstGroup.map(({ photo, originalIndex }) =>
-                renderPolaroidCard(photo, originalIndex, visiblePhotos)
-              )}
-            </div>
-            <div className="mt-7 flex flex-col gap-5">
-              {secondGroup.map(({ photo, originalIndex }) =>
-                renderPolaroidCard(photo, originalIndex, visiblePhotos)
-              )}
-            </div>
+
+          <div className="mt-6 flex flex-col items-start gap-4">
+            {secondGroup.map(({ photo, originalIndex }) =>
+              renderPolaroidCard(photo, originalIndex, visiblePhotos)
+            )}
           </div>
         </div>
       </>
@@ -458,7 +460,7 @@ export function OurStory() {
     <section
       id="our-story"
       style={{ backgroundImage: LACE_PATTERN_URI }}
-      className="relative overflow-hidden bg-[#FAF6EE] px-4 pt-8 pb-20 sm:px-6 sm:pb-24"
+      className="relative overflow-x-clip bg-[#FAF6EE] px-3 pt-8 pb-20 sm:px-6 sm:pb-24"
     >
       <div
         style={{
@@ -532,9 +534,9 @@ export function OurStory() {
         {/* Center Road + Alternating Editorial Story Flow */}
         <div ref={roadContainerRef} className="relative mt-16 sm:mt-20">
           {/* =========================================================
-              ဘယ်ဘက်တွင်ခိုင်မာသော ကားလမ်းမ (Mobile: left-4 | Desktop: center)
+              အလယ်တည့်တည့် ကားလမ်းမ (Mobile & Desktop နှစ်ခုလုံး left-1/2)
              ========================================================= */}
-          <div className="pointer-events-none absolute top-0 bottom-0 left-4 w-10 -translate-x-1/2 md:left-1/2 md:w-14">
+          <div className="pointer-events-none absolute top-0 bottom-0 left-1/2 z-0 w-10 -translate-x-1/2 md:w-14">
             <div className="relative h-full w-full rounded-full border-x-2 border-[#C6A25A]/80 bg-[#2A2C2B] shadow-[0_10px_30px_rgba(30,59,47,0.18)]">
               <div
                 style={{
@@ -705,22 +707,49 @@ export function OurStory() {
           </div>
 
           {/* =========================================================
-              အပိုင်း (၁) — 2019 — Where It All Began (ဘယ်: ပုံ | ညာ: စာသား)
+              အပိုင်း (၁) — 2019 — Where It All Began
              ========================================================= */}
-          <div className="relative grid grid-cols-[36px_1fr] items-center gap-3 md:grid-cols-[1fr_84px_1fr] md:gap-8">
-            <div className="md:hidden" />
+          <div className="relative">
+            {/* Mobile (< md): စာသားကို အပေါ်မှာ သပ်သပ်ရပ်ရပ်ဖော်ပြ + ပုံကို အလယ်လမ်းကြောင်း ဘယ်/ညာခွဲ */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.85, ease: LUXURY_EASE }}
+              className="relative z-10 mx-auto max-w-sm rounded-2xl bg-[#FAF6EE]/95 px-3 py-2 text-center shadow-2xs md:hidden"
+            >
+              <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#8E6E35]">
+                {t("CHAPTER ONE · 2019", "အခန်း (၁) · ၂၀၁၉")}
+              </p>
+              <h3
+                style={{
+                  fontFamily:
+                    "'Pinyon Script', 'Monsieur La Doulaise', cursive",
+                }}
+                className="mt-1 text-4xl font-normal leading-tight text-[#1E3B2F]"
+              >
+                2019 — Where It All Began
+              </h3>
+              <div className="mx-auto my-2.5 h-[1px] w-12 bg-[#C6A25A]/75" />
+              <p className="font-serif italic text-xs leading-relaxed text-[#4A3F35]">
+                {t(
+                  "We first crossed paths through mutual friends and began as friends, never imagining that one day we would become each other’s forever.",
+                  "သူငယ်ချင်းများမှတစ်ဆင့် စတင်ဆုံစည်းခဲ့ကြပြီး ရိုးရိုးသူငယ်ချင်းများအဖြစ် စတင်ခဲ့ရာမှ တစ်နေ့တွင် တစ်ဦး၏ ထာဝရလက်တွဲဖော် ဖြစ်လာလိမ့်မည်ဟု မထင်မှတ်ခဲ့ကြပါ။"
+                )}
+              </p>
+            </motion.div>
 
-            <div className="contents">
+            <div className="relative z-10 mt-6 grid grid-cols-[1fr_44px_1fr] items-center gap-2 md:mt-0 md:grid-cols-[1fr_84px_1fr] md:gap-8">
               <motion.div
                 initial={{ opacity: 0, y: 24, rotate: -1.5 }}
                 whileInView={{ opacity: 1, y: 0, rotate: -1.5 }}
                 whileHover={{ rotate: 0, y: -4 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.9, ease: LUXURY_EASE }}
-                className="flex justify-center md:col-start-1 md:justify-end md:pr-4"
+                className="col-start-1 flex justify-end md:pr-4"
               >
-                <div className="group relative w-full max-w-[315px] rounded-[4px] border border-[#E6DEC8] bg-[#FFFFFF] p-3 pb-5 shadow-[0_20px_48px_rgba(38,30,22,0.14)]">
-                  <span className="pointer-events-none absolute -top-2.5 left-1/2 z-10 h-4 w-14 -translate-x-1/2 bg-[#E8DEC8]/90 shadow-2xs" />
+                <div className="group relative w-full max-w-[315px] rounded-[4px] border border-[#E6DEC8] bg-[#FFFFFF] p-2 pb-3.5 shadow-[0_20px_48px_rgba(38,30,22,0.14)] sm:p-3 sm:pb-5">
+                  <span className="pointer-events-none absolute -top-2.5 left-1/2 z-10 h-4 w-12 -translate-x-1/2 bg-[#E8DEC8]/90 shadow-2xs sm:w-14" />
                   <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#EFE8DA]">
                     <img
                       src="/story-1.jpg"
@@ -734,7 +763,7 @@ export function OurStory() {
                       className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                   </div>
-                  <p className="mt-3.5 px-2 text-center font-serif italic text-xs leading-relaxed text-[#5C4D3C] sm:text-sm">
+                  <p className="mt-2.5 px-1 text-center font-serif italic text-[11px] leading-relaxed text-[#5C4D3C] sm:mt-3.5 sm:px-2 sm:text-sm">
                     {t(
                       "A special moment at our friends' wedding.",
                       "သူငယ်ချင်းများ၏ မင်္ဂလာပွဲမှ အမှတ်တရတစ်ခု"
@@ -750,7 +779,7 @@ export function OurStory() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.9, delay: 0.12, ease: LUXURY_EASE }}
-                className="col-start-2 mt-5 md:col-start-3 md:mt-0 md:pl-6 md:text-left"
+                className="hidden md:col-start-3 md:block md:pl-6 md:text-left"
               >
                 <p className="text-[10px] font-medium uppercase tracking-[0.32em] text-[#8E6E35] sm:text-[11px]">
                   {t("CHAPTER ONE · 2019", "အခန်း (၁) · ၂၀၁၉")}
@@ -781,16 +810,50 @@ export function OurStory() {
           {/* =========================================================
               အပိုင်း (၂) — Seven Years of Love
              ========================================================= */}
-          <div className="relative mt-24 grid grid-cols-[36px_1fr] items-center gap-3 sm:mt-32 md:grid-cols-[1fr_84px_1fr] md:gap-8">
-            <div className="md:hidden" />
+          <div className="relative mt-20 sm:mt-32">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.85, ease: LUXURY_EASE }}
+              className="relative z-10 mx-auto max-w-sm rounded-2xl bg-[#FAF6EE]/95 px-3 py-2 text-center shadow-2xs md:hidden"
+            >
+              <RealisticButterfly
+                idPrefix="bf-seven-m"
+                size={30}
+                delay={0.25}
+                landRotate={16}
+                flightFrom={{ x: -32, y: -20 }}
+                className="mb-1 inline-block"
+              />
+              <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#8E6E35]">
+                {t("CHAPTER TWO · PATIENCE & DEVOTION", "အခန်း (၂) · နှစ်ရှည်ချစ်ခြင်း")}
+              </p>
+              <h3
+                style={{
+                  fontFamily:
+                    "'Pinyon Script', 'Monsieur La Doulaise', cursive",
+                }}
+                className="mt-1 text-4xl font-normal leading-tight text-[#1E3B2F]"
+              >
+                Seven Years of Love
+              </h3>
+              <div className="mx-auto my-2.5 h-[1px] w-12 bg-[#C6A25A]/75" />
+              <p className="font-serif italic text-xs leading-relaxed text-[#4A3F35]">
+                {t(
+                  "Through patience, endless affection, and countless little moments, one heart never gave up.",
+                  "သည်းခံခြင်း၊ မကုန်ခန်းနိုင်သော ချစ်ခြင်းမေတ္တာနှင့် မရေမတွက်နိုင်သော အမှတ်တရလေးများစွာဖြင့် နှလုံးသားတစ်စုံသည် ဘယ်သောအခါမှ လက်မလျှော့ခဲ့ပါ။"
+                )}
+              </p>
+            </motion.div>
 
-            <div className="contents">
+            <div className="hidden md:grid md:grid-cols-[1fr_84px_1fr] md:items-center md:gap-8">
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.9, ease: LUXURY_EASE }}
-                className="relative col-start-2 md:col-start-1 md:pr-6 md:text-right"
+                className="relative md:col-start-1 md:pr-6 md:text-right"
               >
                 <RealisticButterfly
                   idPrefix="bf-seven"
@@ -832,7 +895,7 @@ export function OurStory() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.9, delay: 0.14, ease: LUXURY_EASE }}
-                className="mt-4 hidden border-l border-[#C6A25A]/60 pl-6 text-left md:col-start-3 md:mt-0 md:block"
+                className="border-l border-[#C6A25A]/60 pl-6 text-left md:col-start-3"
               >
                 <p className="font-serif italic text-lg leading-relaxed text-[#7D6B56]">
                   &ldquo;2,555 days of quiet prayers, shared laughter, and
@@ -848,60 +911,84 @@ export function OurStory() {
           {/* =========================================================
               အပိုင်း (၃) — 2025 — Finally, Us.
              ========================================================= */}
-          <div className="relative mt-24 sm:mt-32">
-            <div className="grid grid-cols-[36px_1fr] items-center gap-3 md:grid-cols-[1fr_84px_1fr] md:gap-8">
-              <div className="md:hidden" />
+          <div className="relative mt-20 sm:mt-32">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.85, ease: LUXURY_EASE }}
+              className="relative z-10 mx-auto max-w-sm rounded-2xl bg-[#FAF6EE]/95 px-3 py-2 text-center shadow-2xs md:hidden"
+            >
+              <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#8E6E35]">
+                {t("CHAPTER THREE · 2025", "အခန်း (၃) · ၂၀၂၅")}
+              </p>
+              <h3
+                style={{
+                  fontFamily:
+                    "'Pinyon Script', 'Monsieur La Doulaise', cursive",
+                }}
+                className="mt-1 text-4xl font-normal leading-tight text-[#1E3B2F]"
+              >
+                2025 — Finally, Us.
+              </h3>
+              <div className="mx-auto my-2.5 h-[1px] w-12 bg-[#C6A25A]/75" />
+              <p className="font-serif italic text-xs leading-relaxed text-[#4A3F35]">
+                {t(
+                  "After years of waiting, love found its way to two hearts. We became each other’s favorite travel companion, creating countless memories.",
+                  "နှစ်ပေါင်းများစွာ စောင့်ဆိုင်းခဲ့ပြီးနောက် ချစ်ခြင်းမေတ္တာသည် နှလုံးသားနှစ်ခုဆီသို့ လမ်းရှာတွေ့ရှိခဲ့သည်။ တစ်ဦး၏ အနှစ်သက်ဆုံး ခရီးသွားဖော်များ ဖြစ်လာကြပြီး မရေမတွက်နိုင်သော အမှတ်တရများစွာကို အတူဖန်တီးခဲ့ကြသည်။"
+                )}
+              </p>
+            </motion.div>
 
-              <div className="contents">
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 0.9, ease: LUXURY_EASE }}
-                  className="hidden border-r border-[#C6A25A]/60 pr-6 text-right md:col-start-1 md:block"
+            <div className="hidden md:grid md:grid-cols-[1fr_84px_1fr] md:items-center md:gap-8">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.9, ease: LUXURY_EASE }}
+                className="border-r border-[#C6A25A]/60 pr-6 text-right md:col-start-1"
+              >
+                <p className="font-serif italic text-lg leading-relaxed text-[#7D6B56]">
+                  &ldquo;From Kalaw&apos;s misty highlands to Bagan&apos;s
+                  golden temples—every mile was better together.&rdquo;
+                </p>
+                <span className="mt-2 block text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8E6E35]">
+                  OUR ADVENTURES
+                </span>
+              </motion.div>
+
+              {renderRoadMarker("3")}
+
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.9, delay: 0.12, ease: LUXURY_EASE }}
+                className="md:col-start-3 md:pl-6 md:text-left"
+              >
+                <p className="text-[10px] font-medium uppercase tracking-[0.32em] text-[#8E6E35] sm:text-[11px]">
+                  {t("CHAPTER THREE · 2025", "အခန်း (၃) · ၂၀၂၅")}
+                </p>
+
+                <h3
+                  style={{
+                    fontFamily:
+                      "'Pinyon Script', 'Monsieur La Doulaise', cursive",
+                  }}
+                  className="mt-2 text-4xl font-normal leading-tight text-[#1E3B2F] sm:text-5xl"
                 >
-                  <p className="font-serif italic text-lg leading-relaxed text-[#7D6B56]">
-                    &ldquo;From Kalaw&apos;s misty highlands to Bagan&apos;s
-                    golden temples—every mile was better together.&rdquo;
-                  </p>
-                  <span className="mt-2 block text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8E6E35]">
-                    OUR ADVENTURES
-                  </span>
-                </motion.div>
+                  2025 — Finally, Us.
+                </h3>
 
-                {renderRoadMarker("3")}
+                <div className="my-3.5 h-[1px] w-14 bg-[#C6A25A]/75" />
 
-                <motion.div
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 0.9, delay: 0.12, ease: LUXURY_EASE }}
-                  className="col-start-2 md:col-start-3 md:pl-6 md:text-left"
-                >
-                  <p className="text-[10px] font-medium uppercase tracking-[0.32em] text-[#8E6E35] sm:text-[11px]">
-                    {t("CHAPTER THREE · 2025", "အခန်း (၃) · ၂၀၂၅")}
-                  </p>
-
-                  <h3
-                    style={{
-                      fontFamily:
-                        "'Pinyon Script', 'Monsieur La Doulaise', cursive",
-                    }}
-                    className="mt-2 text-4xl font-normal leading-tight text-[#1E3B2F] sm:text-5xl"
-                  >
-                    2025 — Finally, Us.
-                  </h3>
-
-                  <div className="my-3.5 h-[1px] w-14 bg-[#C6A25A]/75" />
-
-                  <p className="max-w-md font-serif italic text-sm leading-relaxed text-[#4A3F35] sm:text-base">
-                    {t(
-                      "After years of waiting, love found its way to two hearts. We became each other’s favorite travel companion, creating countless memories.",
-                      "နှစ်ပေါင်းများစွာ စောင့်ဆိုင်းခဲ့ပြီးနောက် ချစ်ခြင်းမေတ္တာသည် နှလုံးသားနှစ်ခုဆီသို့ လမ်းရှာတွေ့ရှိခဲ့သည်။ တစ်ဦး၏ အနှစ်သက်ဆုံး ခရီးသွားဖော်များ ဖြစ်လာကြပြီး မရေမတွက်နိုင်သော အမှတ်တရများစွာကို အတူဖန်တီးခဲ့ကြသည်။"
-                    )}
-                  </p>
-                </motion.div>
-              </div>
+                <p className="max-w-md font-serif italic text-sm leading-relaxed text-[#4A3F35] sm:text-base">
+                  {t(
+                    "After years of waiting, love found its way to two hearts. We became each other’s favorite travel companion, creating countless memories.",
+                    "နှစ်ပေါင်းများစွာ စောင့်ဆိုင်းခဲ့ပြီးနောက် ချစ်ခြင်းမေတ္တာသည် နှလုံးသားနှစ်ခုဆီသို့ လမ်းရှာတွေ့ရှိခဲ့သည်။ တစ်ဦး၏ အနှစ်သက်ဆုံး ခရီးသွားဖော်များ ဖြစ်လာကြပြီး မရေမတွက်နိုင်သော အမှတ်တရများစွာကို အတူဖန်တီးခဲ့ကြသည်။"
+                  )}
+                </p>
+              </motion.div>
             </div>
 
             {renderRoadPolaroidGallery(TRAVEL_PHOTOS, "left")}
@@ -910,72 +997,107 @@ export function OurStory() {
           {/* =========================================================
               အပိုင်း (၄) — The Proposal
              ========================================================= */}
-          <div className="relative mt-24 sm:mt-32">
-            <div className="grid grid-cols-[36px_1fr] items-center gap-3 md:grid-cols-[1fr_84px_1fr] md:gap-8">
-              <div className="md:hidden" />
+          <div className="relative mt-20 sm:mt-32">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.85, ease: LUXURY_EASE }}
+              className="relative z-10 mx-auto max-w-sm rounded-2xl bg-[#FAF6EE]/95 px-3 py-2 text-center shadow-2xs md:hidden"
+            >
+              <RealisticButterfly
+                idPrefix="bf-proposal-m"
+                size={30}
+                delay={0.25}
+                landRotate={-16}
+                flightFrom={{ x: 32, y: -20 }}
+                className="mb-1 inline-block"
+              />
+              <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#8E6E35]">
+                {t(
+                  "CHAPTER FOUR · THE QUESTION",
+                  "အခန်း (၄) · လက်ထပ်ခွင့်တောင်းခံခြင်း"
+                )}
+              </p>
+              <h3
+                style={{
+                  fontFamily:
+                    "'Pinyon Script', 'Monsieur La Doulaise', cursive",
+                }}
+                className="mt-1 text-4xl font-normal leading-tight text-[#1E3B2F]"
+              >
+                The Proposal
+              </h3>
+              <div className="mx-auto my-2.5 h-[1px] w-12 bg-[#C6A25A]/75" />
+              <p className="font-serif italic text-xs leading-relaxed text-[#4A3F35]">
+                {t(
+                  "On his birthday, surrounded by his closest friends, he surprised me with four unforgettable words: “Will you marry me?”",
+                  "သူ့ရဲ့မွေးနေ့လေးမှာ အရင်းနှီးဆုံး သူငယ်ချင်းတွေရဲ့ ရှေ့မှောက်မှာပဲ မမေ့နိုင်စရာ စကားလေးခွန်းဖြစ်တဲ့ “ကိုယ့်ကို လက်ထပ်နိုင်မလား” ဆိုပြီး အံ့ဩပျော်ရွှင်စေခဲ့ပါတယ်။"
+                )}
+              </p>
+            </motion.div>
 
-              <div className="contents">
-                <motion.div
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 0.9, ease: LUXURY_EASE }}
-                  className="relative col-start-2 md:col-start-1 md:pr-6 md:text-right"
+            <div className="hidden md:grid md:grid-cols-[1fr_84px_1fr] md:items-center md:gap-8">
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.9, ease: LUXURY_EASE }}
+                className="relative md:col-start-1 md:pr-6 md:text-right"
+              >
+                <RealisticButterfly
+                  idPrefix="bf-proposal"
+                  size={35}
+                  delay={0.3}
+                  landRotate={-16}
+                  flightFrom={{ x: 40, y: -24 }}
+                  className="mb-1 inline-block"
+                />
+
+                <p className="text-[10px] font-medium uppercase tracking-[0.32em] text-[#8E6E35] sm:text-[11px]">
+                  {t(
+                    "CHAPTER FOUR · THE QUESTION",
+                    "အခန်း (၄) · လက်ထပ်ခွင့်တောင်းခံခြင်း"
+                  )}
+                </p>
+
+                <h3
+                  style={{
+                    fontFamily:
+                      "'Pinyon Script', 'Monsieur La Doulaise', cursive",
+                  }}
+                  className="mt-2 text-4xl font-normal leading-tight text-[#1E3B2F] sm:text-5xl"
                 >
-                  <RealisticButterfly
-                    idPrefix="bf-proposal"
-                    size={35}
-                    delay={0.3}
-                    landRotate={-16}
-                    flightFrom={{ x: 40, y: -24 }}
-                    className="mb-1 inline-block"
-                  />
+                  The Proposal
+                </h3>
 
-                  <p className="text-[10px] font-medium uppercase tracking-[0.32em] text-[#8E6E35] sm:text-[11px]">
-                    {t(
-                      "CHAPTER FOUR · THE QUESTION",
-                      "အခန်း (၄) · လက်ထပ်ခွင့်တောင်းခံခြင်း"
-                    )}
-                  </p>
+                <div className="my-3.5 h-[1px] w-14 bg-[#C6A25A]/75 md:ml-auto" />
 
-                  <h3
-                    style={{
-                      fontFamily:
-                        "'Pinyon Script', 'Monsieur La Doulaise', cursive",
-                    }}
-                    className="mt-2 text-4xl font-normal leading-tight text-[#1E3B2F] sm:text-5xl"
-                  >
-                    The Proposal
-                  </h3>
+                <p className="max-w-md font-serif italic text-sm leading-relaxed text-[#4A3F35] sm:text-base md:ml-auto">
+                  {t(
+                    "On his birthday, surrounded by his closest friends, he surprised me with four unforgettable words: “Will you marry me?”",
+                    "သူ့ရဲ့မွေးနေ့လေးမှာ အရင်းနှီးဆုံး သူငယ်ချင်းတွေရဲ့ ရှေ့မှောက်မှာပဲ မမေ့နိုင်စရာ စကားလေးခွန်းဖြစ်တဲ့ “ကိုယ့်ကို လက်ထပ်နိုင်မလား” ဆိုပြီး အံ့ဩပျော်ရွှင်စေခဲ့ပါတယ်။"
+                  )}
+                </p>
+              </motion.div>
 
-                  <div className="my-3.5 h-[1px] w-14 bg-[#C6A25A]/75 md:ml-auto" />
+              {renderRoadMarker("4")}
 
-                  <p className="max-w-md font-serif italic text-sm leading-relaxed text-[#4A3F35] sm:text-base md:ml-auto">
-                    {t(
-                      "On his birthday, surrounded by his closest friends, he surprised me with four unforgettable words: “Will you marry me?”",
-                      "သူ့ရဲ့မွေးနေ့လေးမှာ အရင်းနှီးဆုံး သူငယ်ချင်းတွေရဲ့ ရှေ့မှောက်မှာပဲ မမေ့နိုင်စရာ စကားလေးခွန်းဖြစ်တဲ့ “ကိုယ့်ကို လက်ထပ်နိုင်မလား” ဆိုပြီး အံ့ဩပျော်ရွှင်စေခဲ့ပါတယ်။"
-                    )}
-                  </p>
-                </motion.div>
-
-                {renderRoadMarker("4")}
-
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 0.9, delay: 0.14, ease: LUXURY_EASE }}
-                  className="hidden border-l border-[#C6A25A]/60 pl-6 text-left md:col-start-3 md:block"
-                >
-                  <p className="font-serif italic text-lg leading-relaxed text-[#7D6B56]">
-                    &ldquo;Four words that turned a birthday wish into our
-                    forever promise.&rdquo;
-                  </p>
-                  <span className="mt-2 block text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8E6E35]">
-                    SHE SAID YES
-                  </span>
-                </motion.div>
-              </div>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.9, delay: 0.14, ease: LUXURY_EASE }}
+                className="border-l border-[#C6A25A]/60 pl-6 text-left md:col-start-3"
+              >
+                <p className="font-serif italic text-lg leading-relaxed text-[#7D6B56]">
+                  &ldquo;Four words that turned a birthday wish into our
+                  forever promise.&rdquo;
+                </p>
+                <span className="mt-2 block text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8E6E35]">
+                  SHE SAID YES
+                </span>
+              </motion.div>
             </div>
 
             {renderRoadPolaroidGallery(PROPOSAL_PHOTOS, "right")}
@@ -984,63 +1106,90 @@ export function OurStory() {
           {/* =========================================================
               အပိုင်း (၅) — November 5, 2026
              ========================================================= */}
-          <div className="relative mt-24 sm:mt-32">
-            <div className="grid grid-cols-[36px_1fr] items-center gap-3 md:grid-cols-[1fr_84px_1fr] md:gap-8">
-              <div className="md:hidden" />
+          <div className="relative mt-20 sm:mt-32">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.85, ease: LUXURY_EASE }}
+              className="relative z-10 mx-auto max-w-sm rounded-2xl bg-[#FAF6EE]/95 px-3 py-2 text-center shadow-2xs md:hidden"
+            >
+              <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#8E6E35]">
+                {t(
+                  "CHAPTER FIVE · ENGAGEMENT & SIGNING",
+                  "အခန်း (၅) · စေ့စပ်လက်မှတ်ရေးထိုးပွဲ"
+                )}
+              </p>
+              <h3
+                style={{
+                  fontFamily:
+                    "'Pinyon Script', 'Monsieur La Doulaise', cursive",
+                }}
+                className="mt-1 text-4xl font-normal leading-tight text-[#1E3B2F]"
+              >
+                November 5, 2026
+              </h3>
+              <div className="mx-auto my-2.5 h-[1px] w-12 bg-[#C6A25A]/75" />
+              <p className="font-serif italic text-xs leading-relaxed text-[#4A3F35]">
+                {t(
+                  "With our families’ blessings, we celebrated our engagement and signed our marriage documents.",
+                  "နှစ်ဖက်သောမိဘများ၏ ကောင်းချီးမင်္ဂလာနှင့်အတူ ကျွန်တော်တို့နှစ်ဦး၏ စေ့စပ်ပွဲနှင့် မင်္ဂလာမော်ကွန်းတင် လက်မှတ်ရေးထိုးပွဲကို ပျော်ရွှင်စွာ ကျင်းပပြုလုပ်ခဲ့ပါသည်။"
+                )}
+              </p>
+            </motion.div>
 
-              <div className="contents">
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 0.9, ease: LUXURY_EASE }}
-                  className="hidden border-r border-[#C6A25A]/60 pr-6 text-right md:col-start-1 md:block"
+            <div className="hidden md:grid md:grid-cols-[1fr_84px_1fr] md:items-center md:gap-8">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.9, ease: LUXURY_EASE }}
+                className="border-r border-[#C6A25A]/60 pr-6 text-right md:col-start-1"
+              >
+                <p className="font-serif italic text-lg leading-relaxed text-[#7D6B56]">
+                  &ldquo;Blessed by both families, sealed with love and
+                  gratitude.&rdquo;
+                </p>
+                <span className="mt-2 block text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8E6E35]">
+                  OFFICIALLY ENGAGED
+                </span>
+              </motion.div>
+
+              {renderRoadMarker("5")}
+
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.9, delay: 0.12, ease: LUXURY_EASE }}
+                className="md:col-start-3 md:pl-6 md:text-left"
+              >
+                <p className="text-[10px] font-medium uppercase tracking-[0.32em] text-[#8E6E35] sm:text-[11px]">
+                  {t(
+                    "CHAPTER FIVE · ENGAGEMENT & SIGNING",
+                    "အခန်း (၅) · စေ့စပ်လက်မှတ်ရေးထိုးပွဲ"
+                  )}
+                </p>
+
+                <h3
+                  style={{
+                    fontFamily:
+                      "'Pinyon Script', 'Monsieur La Doulaise', cursive",
+                  }}
+                  className="mt-2 text-4xl font-normal leading-tight text-[#1E3B2F] sm:text-5xl"
                 >
-                  <p className="font-serif italic text-lg leading-relaxed text-[#7D6B56]">
-                    &ldquo;Blessed by both families, sealed with love and
-                    gratitude.&rdquo;
-                  </p>
-                  <span className="mt-2 block text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8E6E35]">
-                    OFFICIALLY ENGAGED
-                  </span>
-                </motion.div>
+                  November 5, 2026
+                </h3>
 
-                {renderRoadMarker("5")}
+                <div className="my-3.5 h-[1px] w-14 bg-[#C6A25A]/75" />
 
-                <motion.div
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 0.9, delay: 0.12, ease: LUXURY_EASE }}
-                  className="col-start-2 md:col-start-3 md:pl-6 md:text-left"
-                >
-                  <p className="text-[10px] font-medium uppercase tracking-[0.32em] text-[#8E6E35] sm:text-[11px]">
-                    {t(
-                      "CHAPTER FIVE · ENGAGEMENT & SIGNING",
-                      "အခန်း (၅) · စေ့စပ်လက်မှတ်ရေးထိုးပွဲ"
-                    )}
-                  </p>
-
-                  <h3
-                    style={{
-                      fontFamily:
-                        "'Pinyon Script', 'Monsieur La Doulaise', cursive",
-                    }}
-                    className="mt-2 text-4xl font-normal leading-tight text-[#1E3B2F] sm:text-5xl"
-                  >
-                    November 5, 2026
-                  </h3>
-
-                  <div className="my-3.5 h-[1px] w-14 bg-[#C6A25A]/75" />
-
-                  <p className="max-w-md font-serif italic text-sm leading-relaxed text-[#4A3F35] sm:text-base">
-                    {t(
-                      "With our families’ blessings, we celebrated our engagement and signed our marriage documents.",
-                      "နှစ်ဖက်သောမိဘများ၏ ကောင်းချီးမင်္ဂလာနှင့်အတူ ကျွန်တော်တို့နှစ်ဦး၏ စေ့စပ်ပွဲနှင့် မင်္ဂလာမော်ကွန်းတင် လက်မှတ်ရေးထိုးပွဲကို ပျော်ရွှင်စွာ ကျင်းပပြုလုပ်ခဲ့ပါသည်။"
-                    )}
-                  </p>
-                </motion.div>
-              </div>
+                <p className="max-w-md font-serif italic text-sm leading-relaxed text-[#4A3F35] sm:text-base">
+                  {t(
+                    "With our families’ blessings, we celebrated our engagement and signed our marriage documents.",
+                    "နှစ်ဖက်သောမိဘများ၏ ကောင်းချီးမင်္ဂလာနှင့်အတူ ကျွန်တော်တို့နှစ်ဦး၏ စေ့စပ်ပွဲနှင့် မင်္ဂလာမော်ကွန်းတင် လက်မှတ်ရေးထိုးပွဲကို ပျော်ရွှင်စွာ ကျင်းပပြုလုပ်ခဲ့ပါသည်။"
+                  )}
+                </p>
+              </motion.div>
             </div>
 
             {renderRoadPolaroidGallery(ENGAGEMENT_PHOTOS, "left")}
@@ -1055,7 +1204,7 @@ export function OurStory() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.95, ease: LUXURY_EASE }}
-          className="relative mx-auto mt-14 max-w-2xl pt-4 text-center"
+          className="relative z-10 mx-auto mt-14 max-w-2xl rounded-2xl bg-[#FAF6EE]/95 pt-4 text-center"
         >
           <RealisticButterfly
             idPrefix="bf-finish"
