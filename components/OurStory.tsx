@@ -435,9 +435,9 @@ export function OurStory() {
           </div>
         </div>
 
-        <div className="mt-9 grid grid-cols-[44px_1fr] gap-4 md:hidden">
+        <div className="mt-9 grid grid-cols-[36px_1fr] gap-3 md:hidden">
           <div />
-          <div className="grid grid-cols-2 items-start gap-3.5">
+          <div className="grid grid-cols-2 items-start gap-3">
             <div className="flex flex-col gap-5">
               {firstGroup.map(({ photo, originalIndex }) =>
                 renderPolaroidCard(photo, originalIndex, visiblePhotos)
@@ -532,9 +532,9 @@ export function OurStory() {
         {/* Center Road + Alternating Editorial Story Flow */}
         <div ref={roadContainerRef} className="relative mt-16 sm:mt-20">
           {/* =========================================================
-              အလယ်တည့်တည့် ကားလမ်းမ (Center Vertical Grand Tour Road)
+              ဘယ်ဘက်တွင်ခိုင်မာသော ကားလမ်းမ (Mobile: left-4 | Desktop: center)
              ========================================================= */}
-          <div className="pointer-events-none absolute top-0 bottom-0 left-5 w-11 -translate-x-1/2 md:left-1/2 md:w-14">
+          <div className="pointer-events-none absolute top-0 bottom-0 left-4 w-10 -translate-x-1/2 md:left-1/2 md:w-14">
             <div className="relative h-full w-full rounded-full border-x-2 border-[#C6A25A]/80 bg-[#2A2C2B] shadow-[0_10px_30px_rgba(30,59,47,0.18)]">
               <div
                 style={{
@@ -707,7 +707,7 @@ export function OurStory() {
           {/* =========================================================
               အပိုင်း (၁) — 2019 — Where It All Began (ဘယ်: ပုံ | ညာ: စာသား)
              ========================================================= */}
-          <div className="relative grid grid-cols-[44px_1fr] items-center gap-5 md:grid-cols-[1fr_84px_1fr] md:gap-8">
+          <div className="relative grid grid-cols-[36px_1fr] items-center gap-3 md:grid-cols-[1fr_84px_1fr] md:gap-8">
             <div className="md:hidden" />
 
             <div className="contents">
@@ -750,7 +750,7 @@ export function OurStory() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.9, delay: 0.12, ease: LUXURY_EASE }}
-                className="mt-5 md:col-start-3 md:mt-0 md:pl-6 md:text-left"
+                className="col-start-2 mt-5 md:col-start-3 md:mt-0 md:pl-6 md:text-left"
               >
                 <p className="text-[10px] font-medium uppercase tracking-[0.32em] text-[#8E6E35] sm:text-[11px]">
                   {t("CHAPTER ONE · 2019", "အခန်း (၁) · ၂၀၁၉")}
@@ -779,9 +779,9 @@ export function OurStory() {
           </div>
 
           {/* =========================================================
-              အပိုင်း (၂) — Seven Years of Love (ကဒ်ဘောင်မပါဘဲ ဘယ်ဘက်တွင် Editorial စာသားသန့်သန့်)
+              အပိုင်း (၂) — Seven Years of Love
              ========================================================= */}
-          <div className="relative mt-24 grid grid-cols-[44px_1fr] items-center gap-5 sm:mt-32 md:grid-cols-[1fr_84px_1fr] md:gap-8">
+          <div className="relative mt-24 grid grid-cols-[36px_1fr] items-center gap-3 sm:mt-32 md:grid-cols-[1fr_84px_1fr] md:gap-8">
             <div className="md:hidden" />
 
             <div className="contents">
@@ -790,9 +790,8 @@ export function OurStory() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.9, ease: LUXURY_EASE }}
-                className="relative md:col-start-1 md:pr-6 md:text-right"
+                className="relative col-start-2 md:col-start-1 md:pr-6 md:text-right"
               >
-                {/* ခေါင်းစဉ်စာလုံးပေါ် နားနေမည့် Realistic လိပ်ပြာ (၂) */}
                 <RealisticButterfly
                   idPrefix="bf-seven"
                   size={34}
@@ -828,7 +827,6 @@ export function OurStory() {
 
               {renderRoadMarker("2")}
 
-              {/* ညာဘက်တွင် Decorative Verse Pull-Quote */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -848,10 +846,10 @@ export function OurStory() {
           </div>
 
           {/* =========================================================
-              အပိုင်း (၃) — 2025 — Finally, Us. (ညာဘက် Editorial စာသား + အောက်မှ ပုံ ၁၁ ပုံ)
+              အပိုင်း (၃) — 2025 — Finally, Us.
              ========================================================= */}
           <div className="relative mt-24 sm:mt-32">
-            <div className="grid grid-cols-[44px_1fr] items-center gap-5 md:grid-cols-[1fr_84px_1fr] md:gap-8">
+            <div className="grid grid-cols-[36px_1fr] items-center gap-3 md:grid-cols-[1fr_84px_1fr] md:gap-8">
               <div className="md:hidden" />
 
               <div className="contents">
@@ -878,7 +876,7 @@ export function OurStory() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ duration: 0.9, delay: 0.12, ease: LUXURY_EASE }}
-                  className="md:col-start-3 md:pl-6 md:text-left"
+                  className="col-start-2 md:col-start-3 md:pl-6 md:text-left"
                 >
                   <p className="text-[10px] font-medium uppercase tracking-[0.32em] text-[#8E6E35] sm:text-[11px]">
                     {t("CHAPTER THREE · 2025", "အခန်း (၃) · ၂၀၂၅")}
@@ -910,10 +908,10 @@ export function OurStory() {
           </div>
 
           {/* =========================================================
-              အပိုင်း (၄) — The Proposal (ဘယ်ဘက် Editorial စာသား + အောက်မှ ပုံ ၅ ပုံ)
+              အပိုင်း (၄) — The Proposal
              ========================================================= */}
           <div className="relative mt-24 sm:mt-32">
-            <div className="grid grid-cols-[44px_1fr] items-center gap-5 md:grid-cols-[1fr_84px_1fr] md:gap-8">
+            <div className="grid grid-cols-[36px_1fr] items-center gap-3 md:grid-cols-[1fr_84px_1fr] md:gap-8">
               <div className="md:hidden" />
 
               <div className="contents">
@@ -922,9 +920,8 @@ export function OurStory() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ duration: 0.9, ease: LUXURY_EASE }}
-                  className="relative md:col-start-1 md:pr-6 md:text-right"
+                  className="relative col-start-2 md:col-start-1 md:pr-6 md:text-right"
                 >
-                  {/* ခေါင်းစဉ်စာလုံးနား နားနေမည့် Realistic လိပ်ပြာ (၃) */}
                   <RealisticButterfly
                     idPrefix="bf-proposal"
                     size={35}
@@ -985,10 +982,10 @@ export function OurStory() {
           </div>
 
           {/* =========================================================
-              အပိုင်း (၅) — November 5, 2026 (ညာဘက် Editorial စာသား + အောက်မှ ပုံ ၅ ပုံ)
+              အပိုင်း (၅) — November 5, 2026
              ========================================================= */}
           <div className="relative mt-24 sm:mt-32">
-            <div className="grid grid-cols-[44px_1fr] items-center gap-5 md:grid-cols-[1fr_84px_1fr] md:gap-8">
+            <div className="grid grid-cols-[36px_1fr] items-center gap-3 md:grid-cols-[1fr_84px_1fr] md:gap-8">
               <div className="md:hidden" />
 
               <div className="contents">
@@ -1015,7 +1012,7 @@ export function OurStory() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ duration: 0.9, delay: 0.12, ease: LUXURY_EASE }}
-                  className="md:col-start-3 md:pl-6 md:text-left"
+                  className="col-start-2 md:col-start-3 md:pl-6 md:text-left"
                 >
                   <p className="text-[10px] font-medium uppercase tracking-[0.32em] text-[#8E6E35] sm:text-[11px]">
                     {t(
@@ -1051,7 +1048,7 @@ export function OurStory() {
         </div>
 
         {/* =========================================================
-            အပိုင်း (၆) — January 3, 2027 (ကားလမ်းမ အဆုံးသတ်အောက်တွင် လေးထောင့်ကဒ်ဘောင်မပါဘဲ Editorial Finale)
+            အပိုင်း (၆) — January 3, 2027
            ========================================================= */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
