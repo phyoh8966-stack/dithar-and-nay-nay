@@ -59,7 +59,7 @@ export function Countdown() {
       max: 365,
       labelEn: "Days",
       labelMy: "ရက်",
-      staggerClass: "md:translate-y-0",
+      staggerClass: "translate-y-0",
       delay: 0.25,
     },
     {
@@ -67,7 +67,7 @@ export function Countdown() {
       max: 24,
       labelEn: "Hours",
       labelMy: "နာရီ",
-      staggerClass: "md:translate-y-4",
+      staggerClass: "translate-y-2.5 md:translate-y-4",
       delay: 0.38,
     },
     {
@@ -75,7 +75,7 @@ export function Countdown() {
       max: 60,
       labelEn: "Minutes",
       labelMy: "မိနစ်",
-      staggerClass: "md:translate-y-1",
+      staggerClass: "translate-y-0.5 md:translate-y-1",
       delay: 0.5,
     },
     {
@@ -83,7 +83,7 @@ export function Countdown() {
       max: 60,
       labelEn: "Seconds",
       labelMy: "စက္ကန့်",
-      staggerClass: "md:translate-y-5",
+      staggerClass: "translate-y-3 md:translate-y-5",
       delay: 0.62,
     },
   ];
@@ -97,7 +97,7 @@ export function Countdown() {
       className="relative flex flex-col items-center overflow-hidden bg-[#FAF6EE]"
     >
       {/* အပေါ်ပိုင်း — ရေကန်၊ မီးအိမ် ၂ လုံးနှင့် Track Car မြင်ကွင်း */}
-      <div className="relative flex w-full flex-col items-center justify-between px-4 pt-20 pb-24 sm:pb-28">
+      <div className="relative flex w-full flex-col items-center justify-between px-3 pt-20 pb-24 sm:px-4 sm:pb-28">
         {/* Background Image with Left/Right Lanterns & GT Car */}
         <div
           style={{
@@ -178,14 +178,14 @@ export function Countdown() {
             whileInView={{ opacity: 1, scaleX: 1 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.95, delay: 0.25, ease: LUXURY_EASE }}
-            className="relative mt-8 w-full max-w-2xl px-4"
+            className="relative mt-8 w-full max-w-2xl px-1 sm:px-4"
           >
-            <div className="relative flex h-12 items-center rounded-full border border-[#C6A25A]/75 bg-[#FFFDF9]/88 px-5 shadow-[0_10px_28px_rgba(42,33,28,0.12)] backdrop-blur-md">
+            <div className="relative flex h-12 items-center rounded-full border border-[#C6A25A]/75 bg-[#FFFDF9]/88 px-4 shadow-[0_10px_28px_rgba(42,33,28,0.12)] backdrop-blur-md sm:px-5">
               <span className="text-[9px] font-semibold uppercase tracking-[0.22em] text-[#8E6E35]">
                 START
               </span>
 
-              <div className="relative mx-4 h-2 flex-1 rounded-full bg-[#E8DEC8]">
+              <div className="relative mx-3 h-2 flex-1 rounded-full bg-[#E8DEC8] sm:mx-4">
                 <motion.div
                   initial={{ width: "0%" }}
                   whileInView={{ width: `${trackProgress}%` }}
@@ -271,8 +271,8 @@ export function Countdown() {
             </div>
           </motion.div>
 
-          {/* 4 Luxury Automotive Chronograph Dials */}
-          <div className="mt-10 grid w-full max-w-3xl grid-cols-2 gap-4 sm:gap-6 md:grid-cols-4">
+          {/* 4 Luxury Automotive Chronograph Dials (ဖုန်းမှာလည်း PC ကလို 4 ကတ် တစ်တန်းတည်း) */}
+          <div className="mt-10 grid w-full max-w-3xl grid-cols-4 gap-2 sm:gap-4 md:gap-6">
             {gauges.map((item) => {
               const progress = Math.min(1, item.value / item.max);
               const dashOffset = circumference * (1 - progress);
@@ -289,11 +289,11 @@ export function Countdown() {
                     ease: LUXURY_EASE,
                   }}
                   whileHover={{ y: -5, transition: { duration: 0.3 } }}
-                  className={`group relative flex flex-col items-center justify-center rounded-3xl border border-[#C6A25A]/70 bg-[#FFFDF9]/92 px-4 py-6 shadow-[0_18px_40px_rgba(42,33,28,0.14)] backdrop-blur-md ${item.staggerClass}`}
+                  className={`group relative flex flex-col items-center justify-center rounded-2xl border border-[#C6A25A]/70 bg-[#FFFDF9]/92 px-1.5 py-3.5 shadow-[0_14px_30px_rgba(42,33,28,0.12)] backdrop-blur-md sm:rounded-3xl sm:px-3 sm:py-5 md:px-4 md:py-6 md:shadow-[0_18px_40px_rgba(42,33,28,0.14)] ${item.staggerClass}`}
                 >
-                  <span className="mb-3 h-2 w-2 rounded-full border border-[#8E6E35] bg-[#FAF6EE]" />
+                  <span className="mb-1.5 h-1.5 w-1.5 rounded-full border border-[#8E6E35] bg-[#FAF6EE] sm:mb-2.5 sm:h-2 sm:w-2 md:mb-3" />
 
-                  <div className="relative flex h-32 w-32 items-center justify-center">
+                  <div className="relative flex h-16 w-16 items-center justify-center sm:h-24 sm:w-24 md:h-32 md:w-32">
                     <svg className="h-full w-full -rotate-90" viewBox="0 0 120 120">
                       <circle
                         cx="60"
@@ -301,7 +301,7 @@ export function Countdown() {
                         r={radius}
                         fill="none"
                         stroke="#E6DBC4"
-                        strokeWidth="4"
+                        strokeWidth="4.5"
                       />
                       <circle
                         cx="60"
@@ -319,7 +319,7 @@ export function Countdown() {
                         r={radius}
                         fill="none"
                         stroke="#1E3B2F"
-                        strokeWidth="4.5"
+                        strokeWidth="5"
                         strokeLinecap="round"
                         strokeDasharray={circumference}
                         strokeDashoffset={dashOffset}
@@ -328,7 +328,7 @@ export function Countdown() {
                     </svg>
 
                     <div className="absolute inset-0 flex flex-col items-center justify-center">
-                      <span className="font-serif text-3xl font-semibold tracking-tight text-[#1E3B2F] sm:text-4xl">
+                      <span className="font-serif text-lg font-semibold leading-none tracking-tight text-[#1E3B2F] sm:text-2xl md:text-4xl">
                         {String(item.value).padStart(2, "0")}
                       </span>
                       <span
@@ -336,14 +336,14 @@ export function Countdown() {
                           fontFamily:
                             "'Pinyon Script', 'Monsieur La Doulaise', cursive",
                         }}
-                        className="mt-0.5 text-xl leading-none text-[#8E6E35]"
+                        className="mt-0.5 text-xs leading-none text-[#8E6E35] sm:text-base md:text-xl"
                       >
                         {t(item.labelEn, item.labelMy)}
                       </span>
                     </div>
                   </div>
 
-                  <div className="mt-3 h-[1px] w-10 bg-[#C6A25A]/50 transition-all duration-300 group-hover:w-16" />
+                  <div className="mt-2 h-[1px] w-6 bg-[#C6A25A]/50 transition-all duration-300 group-hover:w-12 sm:mt-3 sm:w-8 md:w-10 md:group-hover:w-16" />
                 </motion.div>
               );
             })}
