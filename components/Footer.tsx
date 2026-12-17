@@ -68,24 +68,24 @@ export function Footer() {
       </motion.div>
 
       {/* Panoramic Scenic Artwork with Seamless Top Cream Fade */}
-      <div className="relative -mt-6 w-full sm:-mt-12">
+      <div className="relative -mt-4 w-full sm:-mt-8">
         {/* Top Gradient Overlay so the image blends invisibly into #FAF6EE */}
         <div
           style={{
             background:
-              "linear-gradient(to bottom, #FAF6EE 0%, rgba(250,246,238,0.85) 18%, rgba(250,246,238,0) 48%)",
+              "linear-gradient(to bottom, #FAF6EE 0%, rgba(250,246,238,0.85) 22%, rgba(250,246,238,0) 55%)",
           }}
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-28 sm:h-40"
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-24 sm:h-36"
         />
 
         <img
           src="/footer-scenic.png"
           alt="Grand Tour Sunset Scenic Road"
-          className="block h-[230px] w-full object-cover object-bottom sm:h-[340px] md:h-[400px]"
+          className="block h-[340px] w-full object-cover object-[center_68%] sm:h-[460px] md:h-[560px]"
         />
 
         {/* Compact Bottom Credit ("DESIGN BY Surprise") */}
-        <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-[#1E3B2F]/65 via-[#1E3B2F]/25 to-transparent px-4 pt-8 pb-3 text-center">
+        <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-[#1E3B2F]/70 via-[#1E3B2F]/25 to-transparent px-4 pt-8 pb-3 text-center">
           <p className="text-[8px] font-medium uppercase tracking-[0.34em] text-[#FAF6EE]/85">
             DESIGN BY
           </p>
