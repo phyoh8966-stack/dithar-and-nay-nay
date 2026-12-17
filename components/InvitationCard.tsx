@@ -133,7 +133,7 @@ export function InvitationCard() {
                 <p className="text-[11px] text-[#5C4D3C]">
                   (Founder of DTK Transportation Co., Ltd.)
                 </p>
-                <p className="font-semibold text-[#1E3B2F]">+ ဒေါ်မြင့်နွယ်</p>
+                <p className="font-semibold text-[#1E3B2F]">+ ဒေါ်နွဲ့နွဲ့စန်း</p>
                 <p className="mt-1 text-[#4A3F35]">
                   တို့၏ &ldquo; သားကြီး &rdquo;
                 </p>
