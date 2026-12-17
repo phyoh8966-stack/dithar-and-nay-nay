@@ -280,6 +280,9 @@ const ENGAGEMENT_PHOTOS: StoryPhotoItem[] = [
   { key: "en-3", src: "/engagement-3.jpg", label: "Signing Our Vows", tilt: 1.6 },
   { key: "en-4", src: "/engagement-4.jpg", label: "Sealed With Love", tilt: -2.0 },
   { key: "en-5", src: "/engagement-5.jpg", label: "Celebration of Love", tilt: -1.5 },
+  { key: "en-6", src: "/engagement-6.jpg", label: "Joyful Moments", tilt: 1.8 },
+  { key: "en-7", src: "/engagement-7.jpg", label: "Together Forever", tilt: -1.9 },
+  { key: "en-8", src: "/engagement-8.jpg", label: "Cherished Memories", tilt: 2.1 },
 ];
 
 const LACE_PATTERN_URI = `url("data:image/svg+xml,%3Csvg width='84' height='84' viewBox='0 0 84 84' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%238E6E35' stroke-opacity='0.07' stroke-width='1'%3E%3Ccircle cx='42' cy='42' r='28'/%3E%3Ccircle cx='42' cy='42' r='16' stroke-dasharray='3 3'/%3E%3Cpath d='M42 6 C46 18, 46 24, 42 30 C38 24, 38 18, 42 6 Z'/%3E%3Cpath d='M42 78 C46 66, 46 60, 42 54 C38 60, 38 66, 42 78 Z'/%3E%3Cpath d='M6 42 C18 38, 24 38, 30 42 C24 46, 18 46, 6 42 Z'/%3E%3Cpath d='M78 42 C66 38, 60 38, 54 42 C60 46, 66 46, 78 42 Z'/%3E%3Ccircle cx='42' cy='42' r='3'/%3E%3C/g%3E%3C/svg%3E")`;
@@ -305,7 +308,7 @@ export function OurStory() {
     restDelta: 0.001,
   });
 
-  const carPosition = useTransform(smoothProgress, [0, 1], ["1%", "97.5%"]);
+  const truckPos = useTransform(smoothProgress, [0, 1], ["2%", "96.5%"]);
   const drivenRoadHeight = useTransform(smoothProgress, [0, 1], ["1%", "98.5%"]);
 
   const handlePhotoError = (photo: StoryPhotoItem) => {
@@ -569,9 +572,9 @@ export function OurStory() {
                 ))}
               </div>
 
-              {/* Scroll ဆွဲတိုင်း မောင်းဆင်းမည့် DTK Luxury Semi-Truck လေး */}
+              {/* Scroll ဆွဲတိုင်း မောင်းဆင်းမည့် DTK British Racing Green & Gold ကုန်တင်ကား ၁ စီး */}
               <motion.div
-                style={{ top: carPosition }}
+                style={{ top: truckPos }}
                 className="absolute left-1/2 z-30 -translate-x-1/2 -translate-y-1/2"
               >
                 <svg
@@ -594,31 +597,31 @@ export function OurStory() {
 
                   {/* ရှေ့မီးကြီး အလင်းတန်း */}
                   <polygon
-                    points="14,106 5,132 26,132 22,106"
+                    points="15,106 7,132 26,132 22,106"
                     fill="url(#headlightBeam)"
                   />
                   <polygon
-                    points="42,106 38,132 59,132 50,106"
+                    points="42,106 38,132 57,132 49,106"
                     fill="url(#headlightBeam)"
                   />
 
-                  {/* အနောက် ကုန်တင်တွဲ (Cargo Trailer) */}
+                  {/* ကုန်တင်ဘောက်စ် (Cargo Box Container) */}
                   <rect
                     x="13"
                     y="6"
                     width="38"
-                    height="56"
-                    rx="4"
+                    height="58"
+                    rx="3.5"
                     fill="#1E3B2F"
                     stroke="#D8B66D"
                     strokeWidth="1.7"
                   />
-                  {/* Trailer ခေါင်မိုး ရွှေရောင်လိုင်းများ */}
+                  {/* ဘောက်စ်ခေါင်မိုး ရွှေရောင်လိုင်းများ */}
                   <line
-                    x1="19"
+                    x1="20"
                     y1="10"
-                    x2="19"
-                    y2="58"
+                    x2="20"
+                    y2="60"
                     stroke="#C6A25A"
                     strokeOpacity="0.55"
                     strokeWidth="1"
@@ -627,30 +630,30 @@ export function OurStory() {
                     x1="32"
                     y1="10"
                     x2="32"
-                    y2="58"
+                    y2="60"
                     stroke="#E5C675"
-                    strokeOpacity="0.85"
+                    strokeOpacity="0.9"
                     strokeWidth="1.6"
                   />
                   <line
-                    x1="45"
+                    x1="44"
                     y1="10"
-                    x2="45"
-                    y2="58"
+                    x2="44"
+                    y2="60"
                     stroke="#C6A25A"
                     strokeOpacity="0.55"
                     strokeWidth="1"
                   />
-                  {/* Trailer နောက်မီးနီ */}
+                  {/* နောက်မီးနီ */}
                   <rect x="16" y="6.5" width="7" height="2" rx="1" fill="#E05A47" />
                   <rect x="41" y="6.5" width="7" height="2" rx="1" fill="#E05A47" />
 
-                  {/* ခေါင်းတွဲနှင့် နောက်တွဲ ချိတ်ဆက်တံ */}
+                  {/* ခေါင်းခန်းနှင့် ဘောက်စ် ချိတ်ဆက်တံ */}
                   <rect
                     x="22"
-                    y="62"
+                    y="64"
                     width="20"
-                    height="6"
+                    height="5"
                     rx="1.5"
                     fill="#142920"
                     stroke="#C6A25A"
@@ -679,21 +682,19 @@ export function OurStory() {
                     strokeWidth="1"
                   />
 
-                  {/* Truck ခေါင်းခန်း (Tractor Cab) */}
+                  {/* Truck ခေါင်းခန်း (Cab) */}
                   <path
-                    d="M14 68 C14 65, 18 64, 32 64 C46 64, 50 65, 50 68 L52 94 C52 101, 47 105, 32 105 C17 105, 12 101, 12 94 Z"
+                    d="M14 69 C14 66, 18 65, 32 65 C46 65, 50 66, 50 69 L52 94 C52 101, 47 105, 32 105 C17 105, 12 101, 12 94 Z"
                     fill="#172F25"
                     stroke="#D8B66D"
                     strokeWidth="1.8"
                   />
-
-                  {/* ခေါင်းခန်း ခေါင်မိုး ရွှေရောင်အနားကွပ် */}
                   <rect
                     x="18"
-                    y="68"
+                    y="69"
                     width="28"
                     height="17"
-                    rx="4"
+                    rx="3.5"
                     fill="#26493A"
                     stroke="#C6A25A"
                     strokeWidth="1"
@@ -701,14 +702,14 @@ export function OurStory() {
                   {/* ခေါင်းခန်း အလယ် ရွှေမျဉ်း */}
                   <rect
                     x="30.8"
-                    y="66"
+                    y="67"
                     width="2.4"
-                    height="37"
+                    height="36"
                     fill="#E5C675"
                     fillOpacity="0.85"
                   />
 
-                  {/* Truck ရှေ့လေကာမှန် */}
+                  {/* ရှေ့လေကာမှန် */}
                   <path
                     d="M17 86 C22 84.5, 42 84.5, 47 86 L49 94 C42 92.5, 22 92.5, 15 94 Z"
                     fill="#0E1A14"

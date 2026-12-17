@@ -211,45 +211,69 @@ export function Countdown() {
                     className="flex flex-col items-center"
                   >
                     <svg
-                      viewBox="0 0 88 30"
-                      className="h-7 w-16 drop-shadow-[0_3px_4px_rgba(30,59,47,0.28)]"
+                      viewBox="0 0 92 34"
+                      className="h-8 w-16 drop-shadow-[0_3px_4px_rgba(30,59,47,0.32)]"
                       fill="none"
                     >
-                      <path
-                        d="M6 21C6 18.5 8.5 16.5 13 15.8L25 14.5L36 8.2C39.5 6.4 45 5.8 52 6.2L64 11.5L78 13.8C82.5 14.6 85 16.8 85 19.5V21.5C85 22.6 84 23.5 82.8 23.5H75.5C75.5 19.5 72.2 16.2 68.2 16.2C64.2 16.2 60.9 19.5 60.9 23.5H27.1C27.1 19.5 23.8 16.2 19.8 16.2C15.8 16.2 12.5 19.5 12.5 23.5H8C6.8 23.5 6 22.6 6 21Z"
+                      {/* နောက်တွဲ ကုန်တင်ဘောက်စ် (Cargo Box) */}
+                      <rect
+                        x="6"
+                        y="5"
+                        width="52"
+                        height="19"
+                        rx="2"
                         fill="#1E3B2F"
                         stroke="#C6A25A"
                         strokeWidth="1.4"
                       />
+                      {/* ဘောက်စ်ပေါ်က ရွှေရောင်အစင်းကြောင်း */}
+                      <line
+                        x1="9"
+                        y1="14.5"
+                        x2="55"
+                        y2="14.5"
+                        stroke="#E5C675"
+                        strokeWidth="1.5"
+                      />
+                      {/* နောက်မီးနီ */}
+                      <rect x="6" y="18" width="2" height="4" rx="0.8" fill="#E05A47" />
+
+                      {/* ခေါင်းခန်းနှင့် ဘောက်စ် ချိတ်ဆက်တံ */}
+                      <rect x="58" y="20" width="4" height="3" fill="#142920" />
+
+                      {/* ရှေ့ခေါင်းခန်း (Truck Cab) */}
                       <path
-                        d="M37.5 9.6L49.5 8.2L59.5 12.6H32.5L37.5 9.6Z"
+                        d="M61 9.5H72.5C74.5 9.5 76 10.6 77 12.4L81.5 17.5C82.5 18.6 83 20 83 21.5V23C83 23.8 82.3 24.5 81.5 24.5H61V9.5Z"
+                        fill="#172F25"
+                        stroke="#C6A25A"
+                        strokeWidth="1.4"
+                      />
+                      {/* ခေါင်းခန်း လေကာမှန် */}
+                      <path
+                        d="M68 11.5H72.2C73.4 11.5 74.4 12.2 75 13.2L78 16.8H68V11.5Z"
                         fill="#FAF6EE"
-                        fillOpacity="0.9"
+                        fillOpacity="0.92"
                       />
-                      <path
-                        d="M11 18.5H81"
-                        stroke="#D8B66D"
-                        strokeWidth="1.1"
-                        strokeDasharray="6 2"
+                      {/* ခေါင်းခန်း ရွှေမျဉ်းနှင့် ရှေ့မီး */}
+                      <line
+                        x1="62"
+                        y1="19"
+                        x2="81"
+                        y2="19"
+                        stroke="#E5C675"
+                        strokeWidth="1.2"
                       />
-                      <circle
-                        cx="19.8"
-                        cy="23.5"
-                        r="5"
-                        fill="#2A211C"
-                        stroke="#C6A25A"
-                        strokeWidth="1.5"
-                      />
-                      <circle cx="19.8" cy="23.5" r="2" fill="#FAF6EE" />
-                      <circle
-                        cx="68.2"
-                        cy="23.5"
-                        r="5"
-                        fill="#2A211C"
-                        stroke="#C6A25A"
-                        strokeWidth="1.5"
-                      />
-                      <circle cx="68.2" cy="23.5" r="2" fill="#FAF6EE" />
+                      <rect x="81.5" y="19.5" width="2.2" height="2.6" rx="1" fill="#FFF8DC" />
+
+                      {/* ဘီး ၃ ဘီး (အနောက် ၂ ဘီး + အရှေ့ ၁ ဘီး) */}
+                      <circle cx="17" cy="25" r="4.6" fill="#2A211C" stroke="#C6A25A" strokeWidth="1.4" />
+                      <circle cx="17" cy="25" r="1.8" fill="#FAF6EE" />
+
+                      <circle cx="28" cy="25" r="4.6" fill="#2A211C" stroke="#C6A25A" strokeWidth="1.4" />
+                      <circle cx="28" cy="25" r="1.8" fill="#FAF6EE" />
+
+                      <circle cx="72" cy="25" r="4.6" fill="#2A211C" stroke="#C6A25A" strokeWidth="1.4" />
+                      <circle cx="72" cy="25" r="1.8" fill="#FAF6EE" />
                     </svg>
                   </motion.div>
                 </motion.div>
