@@ -243,12 +243,12 @@ export function Rsvp() {
                 }}
                 className="mt-2 text-5xl font-normal leading-tight text-[#1E3B2F] sm:text-6xl"
               >
-                Dithar &amp; Nay Yee
+                Dithar &amp; NAY YI
               </h2>
 
               <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#6E5A47]">
                 {t(
-                  "MAUNG DITHAR KYAW & DR. NAY YEE YEE HTOO",
+                  "Dithar KYAW & DR. Nay Yi Yi Htoo",
                   "မောင်ဒီသာကျော် & ဒေါက်တာနေရီရီထူး"
                 )}
               </p>
@@ -509,7 +509,7 @@ export function Rsvp() {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder={t(
-                        "Write a warm note for Dithar & Nay Yee...",
+                        "Write a warm note for Dithar & NAY YI...",
                         "ဒီသာကျော် နှင့် နေရီရီထူး တို့အတွက် အမှာစကား ရေးသားပါ..."
                       )}
                       className="w-full rounded-xl border border-[#DFD2BA] bg-[#FAF6EE]/55 px-4 py-2.5 text-sm text-[#2A211C] outline-none transition placeholder:text-[#A39382] focus:border-[#C6A25A] focus:bg-white"

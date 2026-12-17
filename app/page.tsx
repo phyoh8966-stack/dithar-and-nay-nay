@@ -28,6 +28,11 @@ function InvitationExperience() {
     };
   }, [opened]);
 
+  const handleOpenInvitation = () => {
+    window.dispatchEvent(new Event("play-wedding-music"));
+    setOpened(true);
+  };
+
   return (
     <main lang={language === "my" ? "my" : "en"}>
       <style jsx global>{`
@@ -37,7 +42,7 @@ function InvitationExperience() {
       {/* စာအိတ်ပွင့်သည်နှင့် မှိန်ပျောက်ပြီး ခန်းမ Hero ကို လွှဲပေးမည့် Intro */}
       <AnimatePresence>
         {!opened && (
-          <EnvelopeIntro key="envelope" onOpen={() => setOpened(true)} />
+          <EnvelopeIntro key="envelope" onOpen={handleOpenInvitation} />
         )}
       </AnimatePresence>
 
