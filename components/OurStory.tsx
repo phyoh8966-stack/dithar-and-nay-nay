@@ -256,7 +256,7 @@ const TRAVEL_PHOTOS: StoryPhotoItem[] = [
   { key: "tr-3", src: "/travel-3.jpg", fallback: "/album-3.jpg", label: "Golden Sunflowers", tilt: 1.8 },
   { key: "tr-4", src: "/travel-4.jpg", label: "Highland Ridge", tilt: -1.8 },
   { key: "tr-5", src: "/travel-5.jpg", label: " Kalaw Railway", tilt: -2.0 },
-  { key: "tr-6", src: "/travel-6.jpg", label: "Scenic Railway", tilt: 2.2 },
+  { key: "tr-6", src: "/travel-6.jpg", label: "Ancient pagodas", tilt: 2.2 },
   { key: "tr-7", src: "/travel-7.jpg", label: "Ancient Pagodas", tilt: 1.6 },
   { key: "tr-8", src: "/travel-8.jpg", label: "Chaung Thar beach", tilt: -2.2 },
   { key: "tr-9", src: "/travel-9.jpg", label: "Open Horizons", tilt: -1.6 },
