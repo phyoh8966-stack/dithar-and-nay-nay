@@ -27,14 +27,6 @@ const LUXURY_EASE = [0.22, 1, 0.36, 1] as const;
 
 // public/prewedding-1.jpg မှ prewedding-23.jpg အထိ (၂၃ ပုံ)
 const PREWEDDING_PHOTOS: PreweddingPhoto[] = [
-  { id: 1, src: "/prewedding-1.jpg", captionEn: "Before the Forever Begins", captionMy: "ထာဝရခရီး မစတင်မီ", tilt: -2.2 },
-  { id: 2, src: "/prewedding-2.jpg", captionEn: "Golden Hour Whispers", captionMy: "ရွှေရောင်နေဝင်ချိန် အမှတ်တရ", tilt: 1.6 },
-  { id: 3, src: "/prewedding-3.jpg", captionEn: "Hand in Hand", captionMy: "လက်တွဲမဖြုတ်စတမ်း", tilt: -1.8 },
-  { id: 4, src: "/prewedding-4.jpg", captionEn: "A Quiet Promise", captionMy: "တိတ်ဆိတ်သော ကတိသစ္စာ", tilt: 2.0 },
-  { id: 5, src: "/prewedding-5.jpg", captionEn: "Written in the Stars", captionMy: "ကြယ်စင်များကြားမှ ဖူးစာ", tilt: -1.5 },
-  { id: 6, src: "/prewedding-6.jpg", captionEn: "Timeless Elegance", captionMy: "မပြောင်းလဲသော မေတ္တာ", tilt: 2.1 },
-  { id: 7, src: "/prewedding-7.jpg", captionEn: "Two Hearts, One Rhythm", captionMy: "နှလုံးသားနှစ်ခု တစ်ထပ်တည်း", tilt: -2.0 },
-  { id: 8, src: "/prewedding-8.jpg", captionEn: "Moments of Grace", captionMy: "ကြည်နူးဖွယ် အခိုက်အတန့်", tilt: 1.4 },
   { id: 9, src: "/prewedding-9.jpg", captionEn: "Forever Starts Here", captionMy: "ထာဝရအစပြုရာ", tilt: -1.9 },
   { id: 10, src: "/prewedding-10.jpg", captionEn: "Love in Every Glance", captionMy: "အကြည့်တိုင်းမှာ အချစ်တွေနဲ့", tilt: 1.8 },
   { id: 11, src: "/prewedding-11.jpg", captionEn: "Side by Side", captionMy: "အမြဲတမ်း အတူတူ", tilt: -1.6 },
@@ -50,6 +42,8 @@ const PREWEDDING_PHOTOS: PreweddingPhoto[] = [
   { id: 21, src: "/prewedding-21.jpg", captionEn: "A Love So True", captionMy: "စစ်မှန်သော အချစ်", tilt: -1.8 },
   { id: 22, src: "/prewedding-22.jpg", captionEn: "Beyond the Horizon", captionMy: "မိုးကုပ်စက်ဝိုင်းဆီသို့", tilt: 1.6 },
   { id: 23, src: "/prewedding-23.jpg", captionEn: "Sunset Over the Bridge", captionMy: "တံတားပေါ်က နေဝင်ဆည်းဆာ", tilt: -1.9 },
+  { id: 24, src: "/prewedding-24.jpg", captionEn: "Golden Reflections", captionMy: "ရွှေရောင်ပြန်လည်ထင်ဟပ်မှု", tilt: 2.0 },
+  { id: 25, src: "/prewedding-25.jpg", captionEn: "Whispers of the Wind", captionMy: "လေ၏အေးချမ်းသံများ", tilt: -1.7 },
 ];
 
 const ROW_MILESTONES = [
